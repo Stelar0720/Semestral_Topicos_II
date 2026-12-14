@@ -1,5 +1,9 @@
 # Revisión local independiente — COB-013
 
+## Fase 4 — revisión posterior
+
+Reviewer Agent inspeccionó independientemente las correcciones y los diagramas. Identificó que el valor inicial de levantamiento debía cambiar de 0 a 29 para que desaparezca el bloqueo automático al bajar del umbral 30; Developer lo ajustó y QA probó también la conservación de bloqueos manuales y políticas personalizadas. Las bases preexistentes mantienen su configuración. P-001/P-002 y la atribución de una sola promesa por pago fueron revisadas; resultados actuales y límites de la validación visual en `phase4/VALIDACION.md`. Sin aprobación de Jack ni revisión remota atribuida.
+
 Fecha: 2026-12-13. Reviewer independiente examinó backend, reglas, semilla, interfaz y pruebas sin modificar archivos; coordinador verificó hallazgos y Developer corrigió los tres primeros. No se ha creado un PR remoto.
 
 Actualización de fase 2.5: el [PR #17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) es posterior a esta revisión local y sigue en borrador, sin aprobación ni fusión. La auditoría final se sigue en el [issue #8](https://github.com/Stelar0720/Semestral_Topicos_II/issues/8).

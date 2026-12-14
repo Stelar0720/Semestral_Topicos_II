@@ -1,5 +1,7 @@
 # Incidencias y plan propuesto para fase 4
 
+**Nota posterior, fase 4:** esta matriz conserva los hallazgos originales de fase 3. El estado actualizado de P-001 a P-012 está en `../../PROJECT_STATUS.md` y la evidencia nueva en `../phase4/VALIDACION.md`; no se borraron los registros históricos.
+
 Ningún defecto se corrigió en fase 3. P0 se reserva a bloqueo demostrado de ejecución/demo o requisito obligatorio imposible de cumplir; no se observó un bloqueo de ejecución en la API aislada. El cierre académico continúa pendiente.
 
 | ID | Prioridad / estado | Hallazgo y evidencia | Impacto / archivos | Corrección recomendada y aceptación |

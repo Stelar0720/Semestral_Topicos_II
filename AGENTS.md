@@ -1,6 +1,6 @@
 # Acuerdo de agentes
 
-Jack García dirige el proyecto, define requerimientos, aprueba decisiones y entregables y valida funciones. Autorizó la fase 2 y el stack como punto de partida; documentar las decisiones técnicas no definidas. Jamás modificar el módulo vecino ni copiar información o código empresarial; usar datos ficticios. El producto no incorpora chatbots, LLM ni MCP; las herramientas de IA se limitan al proceso de desarrollo.
+Jack García dirige el proyecto, define requerimientos, aprueba decisiones y entregables y valida funciones. Autorizó las correcciones y políticas iniciales de fase 4; la aceptación humana y fusión del PR siguen pendientes. Documentar decisiones técnicas adicionales. Jamás modificar el módulo vecino ni copiar información o código empresarial; usar datos ficticios. El producto no incorpora chatbots, LLM ni MCP; las herramientas de IA se limitan al proceso de desarrollo.
 
 | Rol | Entradas | Responsabilidad y salida | Restricción |
 |---|---|---|---|

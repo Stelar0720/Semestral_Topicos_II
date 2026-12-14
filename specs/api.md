@@ -4,7 +4,7 @@ Rutas en `app/main.py`; JSON con fechas ISO y montos en centavos. El detalle int
 
 | Método y ruta | Operación |
 |---|---|
-| GET /api/dashboard | indicadores; admite `as_of` para consulta |
+| GET /api/dashboard | indicadores actuales; `as_of`, si se envía, debe ser la fecha local actual; otra fecha devuelve 422 |
 | GET, POST /api/clients | listar y crear clientes |
 | GET, PUT /api/clients/{client_id} | detalle con facturas, pagos e historial; actualizar |
 | GET, POST /api/invoices | listar y crear facturas |

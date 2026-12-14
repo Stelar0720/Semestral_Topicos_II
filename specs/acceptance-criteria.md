@@ -1,5 +1,7 @@
 # Aceptación y pruebas
 
+**Fase 4, 2026-12-14:** QA ejecutó 38 pruebas aprobadas (una advertencia) y se verificó el recorrido visual de Bosque en copia aislada. El detalle, las limitaciones y la ejecución limpia están en `../docs/phase4/VALIDACION.md`. La aceptación de Jack sigue pendiente; los resultados históricos de fase 3 se conservan más abajo y en `../docs/audit/TEST_RESULTS.txt`.
+
 QA reportó **23 pruebas automatizadas satisfactorias** para la implementación actual. La suite usa pytest, API de prueba y SQLite aislado; consultar `tests/` y el registro de ejecución para comandos y evidencia. Esta cifra no implica cobertura total ni aceptación académica por Jack. No se ha realizado revisión visual en navegador ni recorrido de presentación validado.
 
 | Escenario | Criterio y evidencia |

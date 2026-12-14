@@ -1,5 +1,9 @@
 # CobraTo — demostración y trazabilidad académica
 
+## Resultado de fase 4
+
+El recorrido fue ejecutado en navegador y en una instalación temporal aislada: Bosque pasó de $3,800 a $3,700 tras un pago de $100 y a $0 tras el pago final; la cartera pasó de $9,500 a $5,700 y la restricción se levantó. La prueba no equivale a aceptación de Jack. Detalle, advertencias y restauración en [VALIDACION.md](phase4/VALIDACION.md). Para la sustentación de cuatro minutos: mostrar dashboard, ficha y alerta de Bosque, promesa y pago parcial, completar el pago y volver al dashboard; explicar que los datos y notificaciones son ficticios/simulados.
+
 ## Recorrido de presentación
 
 1. Inicializar la demo y arrancar el servidor siguiendo README; abrir el dashboard.
@@ -24,13 +28,13 @@ El 13 de diciembre de 2026 se ejecutó el recorrido de cartera, alerta, promesa,
 | Pruebas unitarias | Completo | pytest de reglas, pagos y fronteras; resultados en review.md |
 | Pruebas automatizadas | Parcial | pytest local y workflow en develop; GitHub Actions sin ejecuciones registradas |
 | Modelo de datos | Completo | SQLAlchemy y specs/data-model.md |
-| Arquitectura original y final | Parcial | Auditoría original y arquitectura implementada documentadas; pendiente validación final |
+| Arquitectura original y final | Parcial | Diagrama final PNG/SVG/Draw.io creado; falta original enviado al profesor y validación final |
 | README | Completo | Instalación, inicialización, ejecución, pruebas y restauración |
 | AI Development Log | Parcial | Intervenciones reales y decisiones registradas; seguimiento continuo pendiente |
 | Especificaciones | Parcial | Documentadas y actualizadas; validación de Jack pendiente |
 | Multiagentes | Parcial | Architect, Developer, QA y Reviewer reales; aceptación humana pendiente |
 | Skills | Parcial | Guías locales empleadas; mejora continua pendiente |
 | MCP cuando corresponda | Parcial | Sin MCP en producto por decisión humana; uso de herramientas del entorno documentado en log |
-| Demostración funcional | Parcial | Flujo HTTP real verificado; recorrido visual y aceptación de Jack pendientes |
+| Demostración funcional | Parcial | Flujo visual y HTTP en copia aislada; aceptación personal de Jack pendiente |
 
 Completo significa evidencia disponible para ese elemento, no aprobación total del proyecto.

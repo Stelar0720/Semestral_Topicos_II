@@ -1,6 +1,35 @@
 # CobraTo — documento maestro de seguimiento
 
-**Actualizado:** 2026-12-13, 22:32, America/Panama (UTC−05). **Fase:** 3, auditoría completada con pendientes de aceptación. **Rama inspeccionada:** `develop`. **Último commit de código probado:** `b732287`; esta actualización documental se incorpora en un commit posterior identificable mediante `git log`. Estado remoto consultado antes de publicar esta documentación. Este documento complementa README, specs y AI log.
+## Estado vigente — fase 4, 2026-12-14 14:34 (Panamá)
+
+Jack autorizó las correcciones de fase 4 y las políticas iniciales: crédito 0/15/30/45/60 días, tolerancia 0, preventiva 7, bloqueo desde 30 y criticidad desde 60 días. La política inicial nueva levanta la restricción automática al bajar a 29 días; el umbral es configurable, y las restricciones manuales requieren acción explícita. Las bases existentes conservan su configuración: ajustar desde Configuración o restaurar conscientemente solo la demo marcada. Se excluyen Odoo, LLM/chatbots de producto y servicios externos. La atribución detallada elegida es una sola promesa elegible por pago, específica antes que general, sin repartir excedentes; queda a disposición de Jack para revisión.
+
+La rama de trabajo es `fix/COB-008-promesas-fechas`, basada en `e8473a6`. El commit funcional `c50bc02` corrige P-001/P-002 y el levantamiento inicial, y contiene pruebas de QA. La documentación y cierre se están preparando en commits posteriores; consultar `git status` y `git log` para el estado exacto. El PR #17 sigue borrador hacia `main`; sin autorización de fusión ni aceptación humana. La información anterior de fases 1–3 permanece más abajo como evidencia histórica, no como estado vigente.
+
+| Incidencia | Antes | Estado de fase 4 / evidencia |
+|---|---|---|
+| P-001 | selección de cliente incorrecta | Corregida en `app/static/app.js`, revisada en navegador y con regresión de QA; issues #21 y #10 |
+| P-002 | consulta histórica ambigua | Corregida: fechas no actuales rechazadas con 422; servicio interno conserva fecha controlada; #20, specs/api.md |
+| P-003 | main solo documentación y CI sin ejecución | Parcial: workflow preparado; PR #17 sin fusión ni ejecución remota comprobada |
+| P-004 | sin validación visual | Parcial: recorrido Bosque y navegación comprobados en copia aislada; aceptación personal de Jack pendiente |
+| P-005 | diagramas pendientes | Parcial: final PNG/SVG/Draw.io creados y revisados; diagrama original enviado al profesor no localizado y solicitado a Jack |
+| P-006 | ZIP anterior contenía entorno virtual | Candidato preparado al cierre de la fase; verificar inventario y ubicación en entrega |
+| P-007 | documentación discordante | Parcial: specs y evidencias actualizadas; conservar matriz histórica y contrastar GitHub tras publicación |
+| P-008 | sin lock ni prueba limpia | Corregido para Windows/Python 3.14: `requirements-lock.txt`, instalación limpia, pip check, reinicio y restauración; esquema futuro sin migración automática |
+| P-009 | Project privado/atribución y aceptación | Parcial: no se cambió visibilidad ni autoría; acceso y aceptación de Jack pendientes |
+| P-010 | huecos de pruebas | Parcial: regresiones y 38 aprobadas; cobertura cuantitativa y pruebas exhaustivas de accesibilidad no disponibles |
+| P-011 | falta spec AI log/presentación | Parcial: `specs/ai-log.md` creado; presentación, diagrama original y entrega pendientes |
+| P-012 | advertencia de dependencias | Abierto no bloqueante: advertencia Starlette/httpx; no se actualizaron dependencias indiscriminadamente |
+
+**Validación real:** QA independiente reportó Python 3.14.3, 38 aprobadas, 0 fallidas/omitidas, 1 advertencia, 7.54 s; una ejecución posterior 38 aprobadas, 2 advertencias, 6.16 s, salida 0. En venv limpio: instalación fijada, `pip check` correcto y 38 aprobadas, 1 advertencia, 5.67 s. Bosque en datos ficticios: saldo $3,800 → $3,700 → $0, cartera $9,500 → $9,400 → $5,700 y crédito restringido → disponible; reinicio y reset en copia aislada comprobados. Navegador revisó el recorrido y pantallas, sin errores JS registrados; falta aceptación de Jack. Ver `docs/phase4/VALIDACION.md`.
+
+**Equipo real:** Developer Agent implementó y ajustó políticas; QA Agent hizo regresiones y ejecutó suite; Reviewer Agent revisó independientemente y detectó el ajuste 30/29; Architect Agent generó los diagramas y formulario; principal integró, probó instalación limpia y recorrido visual. Modelo heredado GPT-6 según instrucciones del entorno. `docs/human-acceptance.md` está sin firmar; el original del diagrama sigue solicitado a Jack. Ninguna revisión o aprobación humana adicional se presume.
+
+**Siguientes pasos:** Jack valida la interfaz y reglas con `docs/human-acceptance.md`, proporciona el diagrama original si está disponible y decide visibilidad del Project y autorización del PR. Ejecutar/verificar GitHub Actions cuando esté disponible. No integrar a main ni declarar entrega final sin autorización expresa.
+
+## Instantánea histórica — fase 3
+
+**Actualizado entonces:** 2026-12-13, 22:32, America/Panama (UTC−05). **Rama inspeccionada:** `develop`. **Último commit de código probado:** `b732287`. La información de esta sección y las siguientes describe la auditoría de fase 3; el estado vigente figura arriba.
 
 ## 1. Proyecto y resumen ejecutivo
 

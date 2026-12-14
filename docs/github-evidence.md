@@ -1,5 +1,9 @@
 # Evidencia de GitHub — fase 2.5
 
+## Actualización de fase 4
+
+Se crearon los issues [P-001 #21](https://github.com/Stelar0720/Semestral_Topicos_II/issues/21) y [P-002 #20](https://github.com/Stelar0720/Semestral_Topicos_II/issues/20), añadidos al Project con prioridad P1 y responsable Developer Agent. Rama local `fix/COB-008-promesas-fechas`, commit funcional `c50bc02`; la integración y publicación deben verificarse antes de afirmar su estado. El PR #17 permanecía abierto en borrador, sin checks, en la consulta del 14 de diciembre. La visibilidad privada del Project no se modificó.
+
 - Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II
 - Project privado vinculado: https://github.com/users/Stelar0720/projects/5. Vista `Kanban` creada en formato tablero, estados Backlog, Todo, In Progress, In Review y Done; campos Priority, Phase y Responsible configurados.
 - Ramas publicadas sin force push: `main`, `develop`, `feature/COB-002-prototipo`, `fix/COB-013-etiquetas-contexto`.
@@ -28,7 +32,7 @@ Los 16 issues se crearon **después** del desarrollo inicial para documentar ret
 | COB-016 | [#3](https://github.com/Stelar0720/Semestral_Topicos_II/issues/3) | Todo |
 | COB-017 | [#7](https://github.com/Stelar0720/Semestral_Topicos_II/issues/7) | Todo |
 
-Distribución verificada: 1 Done, 12 In Review, 3 Todo; Backlog e In Progress vacíos. Los issues permanecen abiertos, incluido el elemento Done, para evitar cierres automáticos prematuros.
+Distribución histórica de fase 2.5: 1 Done, 12 In Review, 3 Todo. En la consulta de fase 3, el issue #15 estaba cerrado y los otros 15 abiertos; no se afirma que todos sigan abiertos. En fase 4 se añadieron #20 y #21. Consultar el Project para estados actuales.
 
 ## Commits y participación
 

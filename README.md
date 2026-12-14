@@ -4,11 +4,11 @@ Prototipo académico de Jack García (1GS241), Universidad Tecnológica de Panam
 
 ## Requisitos e instalación
 
-Python 3.13 o 3.14 y pip. En PowerShell, desde esta carpeta:
+Python 3.14 y pip (instalación limpia verificada en Windows con Python 3.14.3). Node.js es opcional para una prueba de interfaz: si falta, pytest la omite. El archivo fijado no incluye hashes; para otras plataformas o versiones de Python se debe verificar compatibilidad. En PowerShell, desde esta carpeta:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m app.seed
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -31,11 +31,11 @@ Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rech
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La suite usa una base temporal aislada. El workflow está publicado en `develop`; GitHub Actions aún no presenta ejecuciones. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [revisión](docs/review.md); [registro IA](docs/ai-log.md); [evidencia GitHub](docs/github-evidence.md).
+La suite usa una base temporal aislada. El workflow de la fase 4 usa dependencias fijadas; GitHub Actions aún no presenta ejecuciones verificadas. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [validación fase 4](docs/phase4/VALIDACION.md); [aceptación de Jack](docs/human-acceptance.md); [evidencia GitHub](docs/github-evidence.md).
 
 ## Alcance y precauciones
 
-Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponerlo en red. No usar para operaciones reales ni información sensible. Las políticas de bloqueo y levantamiento se evalúan determinísticamente al iniciar, al cambiar el día y al registrar operaciones; las restricciones manuales requieren levantamiento explícito y cumplen la política. Las notificaciones solo se simulan. La base usa creación inicial de tablas con SQLAlchemy, sin migraciones Alembic: cambios futuros de esquema requieren una estrategia de migración. La validación visual en navegador queda pendiente por indisponibilidad del entorno de navegador.
+Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponerlo en red. No usar para operaciones reales ni información sensible. El bloqueo inicial es a los 30 días y el levantamiento automático hasta 29; bases existentes conservan su configuración y deben ajustarse desde Configuración o restaurarse conscientemente. Las restricciones manuales requieren levantamiento explícito y cumplen la política. Las notificaciones solo se simulan. El dashboard público solo acepta la fecha actual, no reconstruye saldos históricos. La base usa creación inicial de tablas con SQLAlchemy, sin migraciones Alembic: cambios futuros de esquema requieren una estrategia de migración. La validación visual en navegador queda pendiente de confirmación.
 
 ## Git
 

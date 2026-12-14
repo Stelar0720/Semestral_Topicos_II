@@ -1,5 +1,7 @@
 # CobraTo — backlog priorizado e issues locales propuestos
 
+**Fase 4:** correcciones de auditoría P-001 y P-002 vinculadas a [#21](https://github.com/Stelar0720/Semestral_Topicos_II/issues/21) y [#20](https://github.com/Stelar0720/Semestral_Topicos_II/issues/20), implementadas en `c50bc02` y sujetas a revisión y aceptación. Los estados posteriores a la consulta se verifican en Project; esta anotación no cierra issues. El historial de prioridades y propuestas se conserva abajo.
+
 Estado de fase 2.5: Jack autorizó el prototipo y su gestión en GitHub. Los issues COB-001 a COB-013 fueron creados retrospectivamente después de los commits; COB-014 permanece excluido. Los números y estados actuales se relacionan en [evidencia GitHub](github-evidence.md). COB-002 a COB-013 requieren validación visual y aceptación final. P0: COB-002 a COB-007, COB-009 (alertas), COB-010 y COB-012; P1: COB-008, recordatorios de COB-009, COB-011 y COB-013; P2: exportaciones y mejoras secundarias no incluidas. Las menciones históricas de «issue propuesto» en las historias reflejan la planificación previa a GitHub.
 
 ## COB-001 — Descubrimiento y aprobación
