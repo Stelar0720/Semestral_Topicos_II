@@ -1,4 +1,4 @@
-# Arquitectura propuesta — pendiente de aprobación
+# Arquitectura de la segunda fase — diseño propuesto
 
 La referencia es un módulo Odoo 18: modelos heredados, XML, ORM, OWL, QWeb, servicios de correo y cron; no se trasladan como implementación. Propuesta independiente:
 
@@ -9,13 +9,13 @@ FastAPI (rutas, validación y presentación)
         ↓
 Servicios de dominio deterministas (cartera, pagos, políticas, alertas)
         ↓                         ↘
-SQLAlchemy → SQLite              adaptadores opcionales de IA/notificaciones
+SQLAlchemy → SQLite              notificaciones simuladas
         ↑
 Alembic/migraciones; automatización invocable localmente; pytest
 ```
 
 Python/FastAPI/SQLAlchemy/SQLite: propuesta razonable para una instalación local sencilla; Alembic si se requiere evolución reproducible del esquema; Jinja2 y Bootstrap para interfaz simple; JS y Chart.js solo donde aporten gráficos. Pytest para reglas e integración; GitHub Actions propuesto para CI cuando exista remoto autorizado. Fijar versiones y compatibilidad al implementarse; no se han instalado ni verificado paquetes. Automatización propuesta: comando manual reproducible para demo y eventualmente planificador externo, sin proceso adicional obligatorio.
 
-MCP/LLM: integración opcional y posterior a aprobación, no dependencia de arranque. Si se aprueba, herramientas MCP solo exponen agregados ficticios de lectura; servidor calcula cifras deterministas, sin herramientas de escritura o bloqueo; el LLM explica y cita resultados, no decide cifras ni restricciones. Si no hay proveedor/credenciales, la aplicación base sigue funcionando. Sin datos reales ni secretos en prompts o Git.
+El producto no incorpora asistente de IA, LLM ni MCP. La IA apoya el desarrollo y se documenta en el registro del proyecto; no participa en cálculos o decisiones de la aplicación.
 
-Estructura futura sugerida: `app/{ui,api,domain,persistence,integrations,automation}`, `templates/`, `static/`, `migrations/`, `tests/`. No creada como aplicación en esta fase. Para dinero proponer centavos enteros o Decimal cuantizado, nunca flotantes binarios; una única moneda pendiente de aprobación. Persistencia y operaciones de pago transaccionales, con validaciones servidor y prevención de pagos duplicados.
+Estructura sugerida: `app/{ui,api,domain,persistence,automation}`, `templates/`, `static/`, `migrations/` si se adopta Alembic y `tests/`. Dinero en centavos enteros; una única moneda es propuesta para la demostración. Persistencia y operaciones de pago transaccionales, con validaciones servidor y prevención de pagos duplicados. Uvicorn sirve la aplicación local. Bootstrap y Chart.js deben funcionar sin conexión si se utilizan.

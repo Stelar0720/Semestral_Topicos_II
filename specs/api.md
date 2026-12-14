@@ -1,6 +1,6 @@
-# API propuesta — sin implementar
+# API propuesta
 
-Prefijo sugerido `/api`. JSON; montos en centavos enteros y fechas ISO 8601. Las reglas se ejecutan en servicios, no en el cliente o LLM. Contrato y manejo de autenticación pendientes de aprobación.
+Prefijo sugerido `/api`. JSON; montos en centavos enteros y fechas ISO 8601. Las reglas se ejecutan en servicios del servidor. El producto no incorpora LLM ni MCP. Contrato y manejo de autenticación sujetos a diseño y validación.
 
 | Método y ruta | Propósito | Validaciones o resultado |
 |---|---|---|
@@ -20,4 +20,4 @@ Prefijo sugerido `/api`. JSON; montos en centavos enteros y fechas ISO 8601. Las
 | POST /restrictions/{id}/lift | levantar restricción | acción humana y motivo |
 | POST /automation/evaluate | evaluación reproducible local | idempotente; fecha controlada |
 
-Errores: 404 para recurso inexistente, 422 para entradas inválidas, 409 para conflicto de saldo, duplicado o transición. El detalle de payloads, seguridad, paginación y concurrencia se cerrará en diseño; no son endpoints disponibles actualmente.
+Errores propuestos: 404 para recurso inexistente, 422 para entradas inválidas, 409 para conflicto de saldo, duplicado o transición. El detalle de payloads, seguridad, paginación y concurrencia se cerrará al implementar y probar; esta especificación no acredita disponibilidad de endpoints.
