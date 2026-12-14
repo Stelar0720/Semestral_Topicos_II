@@ -1,0 +1,171 @@
+# CobraTo — documento maestro de seguimiento
+
+**Actualizado:** 2026-12-13, 22:32, America/Panama (UTC−05). **Fase:** 3, auditoría completada con pendientes de aceptación. **Rama inspeccionada:** `develop`. **Último commit de código probado:** `b732287`; esta actualización documental se incorpora en un commit posterior identificable mediante `git log`. Estado remoto consultado antes de publicar esta documentación. Este documento complementa README, specs y AI log.
+
+## 1. Proyecto y resumen ejecutivo
+
+Jack García, grupo 1GS241, Universidad Tecnológica de Panamá, Tópicos Especiales II, profesor Regis Rivera; entrega 16 de diciembre de 2026. CobraTo demuestra gestión local de cuentas por cobrar: clientes, facturas, pagos, morosidad, promesas, alertas y restricciones. Aprobado como prototipo independiente con datos ficticios; quedan fuera Odoo, chatbots/LLM en producto, facturación electrónica, contabilidad integral y servicios bancarios.
+
+La API y las reglas principales funcionan en pruebas aisladas: 23 pytest aprobadas y recorrido Bosque por API. Falta validación visual y aceptación de Jack; se detectaron preselección incorrecta de cliente en formulario de promesa y ambigüedad de consulta histórica. `main` no tiene aplicación; PR #17 no fusionado y CI sin ejecuciones. Siguiente paso: Jack revisa y autoriza la fase 4 y decide reglas, presentación e integración.
+
+## 2. Historial de fases
+
+| Fase | Fecha | Objetivo y resultado | Estado / evidencia / participantes |
+|---|---|---|---|
+| 1 Descubrimiento | 2026-12-13 | Auditoría estática del módulo de referencia y especificaciones | Completo para preparación; docs/discovery.md y ai-log; Analyst, Architect, Reviewer y principal |
+| 2 Desarrollo | 2026-12-13 | Prototipo, pruebas, revisión local | Parcial: falta aceptación visual; app/, tests/, docs/review.md; Architect, Developer, QA, Reviewer, principal |
+| 2.5 GitHub | 2026-12-13 | Publicación, tablero, issues y PR | Parcial: PR/CI pendientes; docs/github-evidence.md; principal y Jack |
+| 3 Auditoría | 2026-12-13 | Inspección independiente, pruebas y evidencias | Completo como auditoría, hallazgos abiertos; docs/audit/; QA, Reviewer, Architect y principal |
+| 4 Correcciones y cierre | futura | Resolver hallazgos autorizados | Pendiente; autorización de Jack |
+| 5 Presentación y sustentación | futura | Demostrar proyecto | Pendiente; instructivo ≤4 minutos/≤5 diapositivas |
+| 6 Entrega final | futura | Entregar evidencias y proyecto | Pendiente; confirmar entrega y logística |
+
+## 3. Estado funcional
+
+Todos los resultados siguientes son automáticos o por API; Jack no ha validado visualmente.
+
+| Función | Estado | Validación/evidencia | Pendiente |
+|---|---|---|---|
+| Dashboard | Implementado, probado | pytest y Bosque; app/services.py | navegador; corte histórico P-002 |
+| Clientes | Implementado, probado | API y tests/test_collection_api.py | interfaz y accesibilidad |
+| Facturas | Implementado, probado | API, condiciones y saldos | revisión visual |
+| Estados de cuenta | Parcial | detalle cliente incluye facturas y pagos, app/main.py | no hay exportación/PDF; aceptación |
+| Pagos | Implementado, probado | parciales, completos, sobrepago y concurrencia; pytest | recorrido visual |
+| Condiciones y vencimientos | Implementado, probado | 0/15/30/45/60 y fronteras; pytest | aceptación reglas |
+| Antigüedad/morosidad | Implementado, probado | bandas y tolerancia; pytest | interpretación `as_of` |
+| Promesas | Implementado, probado parcialmente | cumplimiento/incumplimiento API | P-001, generales simultáneas |
+| Recordatorios | Implementado, probado | simulación e historial en API | navegador |
+| Alertas | Implementado, probado | preventiva, vencimiento, deduplicación | revisión visual |
+| Restricciones | Implementado, probado | bloqueo y levantamiento, historial | aprobación humana de política |
+| Configuración | Implementado, probado | API de umbrales | aprobación de valores |
+| Persistencia | Probado parcialmente | conexión SQLite nueva | reinicio real y migraciones |
+| Datos de demo | Probado parcialmente | seed/restauración marcada en temporal | paquete limpio y ensayo visual |
+
+Detalle de comandos, resultados y lista manual: `docs/audit/VALIDACION_FUNCIONAL.md` y `TEST_RESULTS.txt`.
+
+## 4. Arquitectura y reglas
+
+Propuesta histórica en `git show 0b8552e:specs/architecture.md`: Python/FastAPI, SQLAlchemy, SQLite, Jinja2, Bootstrap, Chart.js, Alembic y eventual integración IA. Implementación real omite los últimos componentes por simplificación y exclusión de IA; usa HTML/CSS/JS estáticos, FastAPI/Uvicorn, SQLAlchemy y SQLite; pytest/httpx para pruebas. No hay CDN, Odoo, LLM o MCP de producto identificados. `requirements.txt` usa rangos sin lock; `create_all` no migra bases anteriores.
+
+```mermaid
+flowchart LR
+  UI[HTML CSS JavaScript] -->|HTTP local| API[FastAPI app/main.py]
+  API --> DOMAIN[Reglas app/services.py]
+  DOMAIN --> ORM[SQLAlchemy app/models.py]
+  ORM --> DB[(SQLite local)]
+  SEED[Datos ficticios app/seed.py] --> DB
+  TEST[pytest tests/] --> API
+```
+
+Modelo: clientes → facturas → pagos; promesas y recordatorios asociados a clientes/facturas; alertas, historial de restricciones y política. Ver `specs/data-model.md`. Diagramas gráficos original y final requeridos para presentación están pendientes; el Mermaid anterior consolida la arquitectura actual, no sustituye el entregable gráfico solicitado.
+
+Reglas implementadas (`app/services.py`, `app/main.py`): vencimiento = emisión + 0/15/30/45/60 días; saldo en centavos = total − pagos y no admite sobrepago; bandas vigente, 1–7, 8–15, 16–30, 31–60 y >60; mora tras tolerancia; alerta preventiva/vencida sin duplicado por factura/tipo; promesas se cumplen por pagos elegibles y vencen tras la fecha; bloqueos automáticos por umbral y levantamiento según política, manuales exigen acción explícita. Jack aprobó alcance y condiciones; detalles de umbrales, atribución y restricción automática siguen como propuestas técnicas por validar.
+
+## 5. Git, GitHub y trazabilidad
+
+Repositorio público https://github.com/Stelar0720/Semestral_Topicos_II; Project privado https://github.com/users/Stelar0720/projects/5. Default `main` (0b8552e, documentación inicial); `develop` (b732287), `feature/COB-002-prototipo` (3dcd0d8) y `fix/COB-013-etiquetas-contexto` (e038736) publicados. Ocho commits observados: 0b8552e análisis, 846b4b1 arquitectura, a59f7c7 interfaz, 2a5395a backend, ca5a986 QA, 3dcd0d8 revisión, e038736 corrección, b732287 GitHub. Autores Git figuran bajo identidad configurada de Jack; los mensajes y AI log documentan contribución real de agentes, sin reescritura de autoría.
+
+PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) abierto en borrador, develop → main, sin reviews remotas ni checks; revisión local `docs/review.md`. Actions habilitado pero lista de ejecuciones vacía y 0 workflows en default. No se fusionó PR. Consulta en vivo 2026-12-13: Project 1 Done, 12 In Review, 3 Todo; #15 cerrado y 15 abiertos. Issues fueron creados retrospectivamente.
+
+Verificación adicional 2026-12-13 22:32: GitHub compara por defecto las ramas con `main` y puede mostrar «Compare & pull request» para COB-002 y COB-013. Contra `develop`, GitHub informó cero commits por delante para ambas (COB-002 está dos detrás y COB-013 uno detrás, respecto de b732287). Sus cambios ya están integrados en develop; no se creó un PR duplicado. El PR #17 es el que propone integrar develop en main.
+
+| Historia | Issue | Prioridad | Project | Evidencia |
+|---|---:|---|---|---|
+| COB-001 | #15 | P0 | Done | 0b8552e |
+| COB-002 | #16 | P0 | In Review | 2a5395a |
+| COB-003 | #1 | P0 | In Review | 2a5395a |
+| COB-004 | #13 | P0 | In Review | 2a5395a |
+| COB-005 | #14 | P0 | In Review | 2a5395a |
+| COB-006 | #6 | P0 | In Review | 2a5395a |
+| COB-007 | #12 | P0 | In Review | a59f7c7, 2a5395a |
+| COB-008 | #10 | P1 | In Review | 2a5395a |
+| COB-009 | #2 | P0 | In Review | 2a5395a |
+| COB-010 | #11 | P0 | In Review | 2a5395a |
+| COB-011 | #4 | P1 | In Review | 2a5395a |
+| COB-012 | #5 | P0 | In Review | ca5a986 |
+| COB-013 | #9 | P1 | In Review | 3dcd0d8 |
+| COB-014 | — | — | Excluido | decisión de Jack |
+| COB-015 | #8 | P0 | Todo | auditoría / revisión humana pendiente |
+| COB-016 | #3 | P0 | Todo | validación visual pendiente |
+| COB-017 | #7 | P1 | Todo | entrega pendiente |
+
+Enlaces y campos detallados: `docs/github-evidence.md` y `docs/audit/GITHUB_STATUS.md`.
+
+## 6. Multiagentes e IA
+
+Roles definidos en AGENTS.md: Analyst, Architect, Developer, QA, Reviewer; Jack dirige y valida. En fase 1 actuaron Analyst/Architect/Reviewer; fase 2 Architect/Developer/QA/Reviewer; en esta auditoría actuaron QA, Reviewer y Architect de manera independiente y el principal consolidó. Modelo heredado GPT-6 según instrucciones de entorno; no se dispone de versiones específicas por agente. QA ejecutó pruebas y Bosque aislado; Reviewer revisó código/seguridad y reprodujo corte histórico; Architect inspeccionó arquitectura e instructivo PDF. Sus resultados y archivos están en docs/audit y docs/ai-log.md. Se consultaron skills locales de análisis, desarrollo, pruebas y revisión a lo largo del proyecto; MCP es herramienta del entorno cuando corresponde, sin integración de IA en producto. No atribuir acciones no ejecutadas.
+
+## 7. Pruebas y calidad
+
+Última ejecución propia 2026-12-13, `develop` b732287, Python 3.14.3: `.venv\\Scripts\\python.exe -m pytest -q`, **23 aprobadas, 0 fallidas, 0 omitidas, 1 advertencia, 3.45 s, salida 0**. Texto del resumen real: `23 passed, 1 warning in 3.45s`. La advertencia es `StarletteDeprecationWarning` por httpx/TestClient; `coverage` no instalado, sin porcentaje. Salida completa: `docs/audit/TEST_RESULTS.txt`.
+
+QA también ejecutó Bosque en SQLite temporal (moroso, alerta, restricción, promesa, pago parcial, dashboard, pago completo y levantamiento); salida 0 tras resolver limpieza de archivo temporal bloqueado en primera ejecución. Uvicorn real con SQLite temporal respondió 200 en `/` y `/api/dashboard`. Navegador no disponible; ningún flujo visual fue validado por Jack. Defectos de fase 2 y correcciones anteriores constan en `docs/review.md`; defectos nuevos permanecen sin corregir en `docs/audit/PENDIENTES.md`.
+
+## 8. Cumplimiento académico
+
+Fuente: `../DSaIA-ProyectoFinal-1GS241.pdf`; detalle y criterios verificables en `docs/audit/MATRIZ_CUMPLIMIENTO.md`.
+
+| Requisito | Estado | Evidencia / observaciones |
+|---|---|---|
+| Git, ramas, issues | Completo | GitHub y GIT_BRANCHES; issues retrospectivos |
+| Commits identificables | Parcial | mensajes por rol, identidad Git común; ai-log |
+| PR/equivalente | Parcial | PR #17 borrador y revisión local, sin fusión |
+| Historial | Completo | CHANGELOG y GIT_HISTORY |
+| Unitarias | Completo | TEST_RESULTS, tests/ |
+| Automatizadas | Parcial | locales aprobadas; CI remoto sin ejecución |
+| Modelo de datos | Completo | app/models.py, specs/data-model.md |
+| Arquitectura original/final | Parcial | texto histórico/actual; gráficos pendientes |
+| README | Parcial | comandos presentes; instalación limpia no validada |
+| AI Development Log | Completo | docs/ai-log.md, seguimiento futuro |
+| Especificaciones | Parcial | specs/; falta confirmar ubicación de spec AI log y aprobar reglas |
+| Multiagentes y skills | Completo | AGENTS, skills y AI log, ejecuciones reales |
+| Markdown | Completo | specs/, docs/, README |
+| MCP | Parcial | uso del entorno; integración al producto no aplica por exclusión; interpretación académica por confirmar |
+| Aplicación y demo | Parcial | API aislada validada; visual, aceptación y paquete pendientes |
+| Presentación | Pendiente | ≤4 min y ≤5 diapositivas; falta preparación |
+| Entrega final | Pendiente | Teams 16 diciembre antes 17:30; confirmar con profesor |
+
+## 9. Incidencias y decisiones
+
+No se detectó P0 de ejecución en pruebas aisladas; P1: P-001 selección de cliente, P-002 corte histórico ambiguo, P-003 main/CI, P-004 validación visual, P-005 diagramas, P-006 ZIP, P-007 documentación, P-008 reproducibilidad, P-009 acceso/atribución, P-010 cobertura, P-011 presentación/spec AI log. P2: P-012 advertencia de dependencias. **Cada incidencia**, su evidencia, impacto, archivo, estado, corrección propuesta y aceptación se detalla en `docs/audit/PENDIENTES.md`. Ya resueltos antes de esta fase: evaluación con fecha arbitraria, bloqueo manual, alerta preventiva y etiquetas; evidencia `docs/review.md`.
+
+Decisiones de Jack: aceptar o ajustar reglas de crédito/promesas y semántica histórica; aprobar correcciones de fase 4; decidir visibilidad de Project y autorización de integración #17; ejecutar/aceptar demo visual y validar entrega. No se presume ninguna aprobación.
+
+## 10. Cambios de esta intervención
+
+Se crean `PROJECT_STATUS.md` y nueve archivos `docs/audit/`; se modifican `AGENTS.md` y `docs/ai-log.md`. Sin código funcional, funcionalidades, correcciones, eliminaciones persistentes de archivos del proyecto, issues o estados remotos modificados durante la auditoría. Se ejecutaron pytest y Uvicorn con base temporal; QA y Reviewer realizaron pruebas aisladas. La publicación posterior solicitada por Jack agrupa estos documentos en un commit nuevo de `develop`; el estado de sincronización se verifica con `git status` y el PR #17. El estado inicial limpio se observó antes de capturar evidencias; `GIT_STATUS.txt` incluye el capturador temporal de auditoría, luego retirado.
+
+## 11. Estructura relevante
+
+```text
+CobraTo/
+├── app/                 API, reglas, modelos, persistencia, seed y static/
+├── tests/               pruebas API y seed
+├── specs/               alcance, arquitectura, reglas, datos, API y aceptación
+├── docs/audit/          hallazgos, matriz y resultados de fase 3
+├── docs/                backlog, AI log, demo, revisión y evidencia GitHub
+├── skills/              guías de análisis, desarrollo, pruebas y revisión
+├── .github/workflows/   workflow de pytest
+├── requirements.txt     dependencias
+├── AGENTS.md            roles y protocolo de seguimiento
+├── PROJECT_STATUS.md    este documento maestro
+└── README.md            instrucciones de ejecución
+```
+
+Se excluyen `.git`, `.venv`, cachés y bases generadas. El ZIP anterior incluye `.venv` y carece de evidencia GitHub; no usarlo como paquete final.
+
+## 12. Ejecución y plan
+
+Requisitos: Python 3.13/3.14 y pip. En PowerShell desde CobraTo:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.seed
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Abrir http://127.0.0.1:8000. Inicializar semilla antes del servidor. Para restaurar, detenerlo y ejecutar `.\.venv\Scripts\python.exe -m app.seed --reset`; solo base demo marcada. Ensayar Bosque Digital según `docs/demo-script.md`, verificando el cliente seleccionado al crear promesa. Uso local con datos ficticios, sin autenticación; no usar datos reales.
+
+Próximos pasos, sujetos a aprobación: (1) Jack valida hallazgos y reglas, evidencia de decisión; (2) fase 4 corrige P1 y agrega pruebas, evidencia pytest/CI; (3) verificar visualmente, producir diagramas y paquete limpio, evidencia de demo y cumplimiento; (4) revisar PR y solicitar autorización explícita de fusión; (5) preparar presentación y entrega conforme al instructivo. No iniciar correcciones antes de aprobación.

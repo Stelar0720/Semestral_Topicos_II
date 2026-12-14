@@ -1,5 +1,21 @@
 # AI Development Log
 
+## 2026-12-13 — verificación de ramas y publicación de auditoría
+- Participantes: Jack García y asistente principal Codex (GPT-6 según instrucciones del entorno). Objetivo e instrucción: verificar avisos «Compare & pull request» de COB-002/COB-013 y actualizar GitHub con la auditoría ya realizada.
+- Archivos examinados: historial y ramas Git, AGENTS.md, PROJECT_STATUS.md y docs/audit/. Se actualizan este registro y PROJECT_STATUS.md; se prepara la publicación documental de fase 3.
+- Resultado de consulta GitHub: contra develop, COB-002 y COB-013 tienen cero commits por delante; están respectivamente dos y uno detrás de b732287. PR #17 develop → main abierto en borrador; no se crean PR duplicados ni se fusiona.
+- Validación: comparación remota GitHub y listado de PR/ramas, búsqueda de patrones comunes de secretos en documentos; sin coincidencias, búsqueda no exhaustiva. Pruebas funcionales no repetidas por ser cambios documentales; resultados de fase 3 se conservan abajo.
+- Decisión humana: Jack solicitó actualizar GitHub; no autorizó fusión ni correcciones de fase 4. Próximo paso: publicar documentación en develop y confirmar el estado remoto.
+
+## 2026-12-13 — fase 3, auditoría técnica y académica
+- Participantes: Jack García, director; asistente principal Codex (GPT-6 según instrucciones del entorno); QA Agent, Reviewer Agent y Architect Agent independientes, con modelo heredado. Jack solicitó auditoría y documento maestro; no autorizó fase 4.
+- Objetivo e instrucción: inspeccionar, probar con datos ficticios aislados y documentar hallazgos sin corregir código ni cambiar estados remotos. Crear `PROJECT_STATUS.md` y protocolo obligatorio en `AGENTS.md`.
+- Archivos inspeccionados: README, AGENTS, specs, docs, skills, app, tests, Git, Project, issues, PR, Actions e instructivo PDF. Archivos creados: `docs/audit/` y `PROJECT_STATUS.md`; modificados: este registro y AGENTS. Sin modificación funcional.
+- Resultado: QA verificó suite y escenario Bosque en SQLite aislada; Reviewer revisó seguridad, lógica y reproducción de corte histórico; Architect contrastó arquitectura e instructivo; principal consolidó GitHub y evidencia académica.
+- Validación: `develop` b732287; Python 3.14.3; pytest 23 aprobadas, cero fallidas/omitidas, una advertencia, 3.45 s, salida 0; cobertura no instalada. Uvicorn arrancó con SQLite temporal y respondió HTTP 200. Escenario Bosque aislado terminó con salida 0; primera ejecución falló solo en limpieza de SQLite y se repitió cerrando conexiones.
+- Limitaciones: host de navegador inaccesible; no hay validación visual. No se probó instalación limpia. Búsqueda de secretos/copia no exhaustiva. Sin cambios de GitHub; CI sin ejecuciones.
+- Decisiones humanas: autorización de auditoría y protocolo, no aprobación de reglas, integración de PR ni fase 4. Próximo paso: Jack revisa hallazgos y decide correcciones.
+
 ## 2026-12-13 — fase 2.5, organización de GitHub
 - Participantes: Jack García, director; asistente principal Codex (GPT-6 según instrucciones del entorno). Sin nuevas intervenciones de agentes independientes en esta fase.
 - Objetivo e instrucción: vincular el repositorio proporcionado, publicar ramas existentes, crear Project, issues, etiquetas y PR de revisión; sin funciones nuevas ni fusión.

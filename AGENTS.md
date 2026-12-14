@@ -11,3 +11,7 @@ Jack García dirige el proyecto, define requerimientos, aprueba decisiones y ent
 | Reviewer | cambios y pruebas | revisión independiente y riesgos | no atribuir revisión no realizada |
 
 Los roles son responsabilidades, no prueba de ejecución. La disponibilidad real y contribuciones se registran en `docs/ai-log.md`. Los skills locales de `skills/` guían futuras intervenciones; cargar el relevante antes de trabajar. Cada intervención actualiza el registro sin atribuir decisiones humanas no tomadas. Usar PR o revisión local equivalente y registrar evidencia verificable.
+
+## Protocolo obligatorio de seguimiento
+
+Antes de finalizar cualquier intervención sobre CobraTo, el agente responsable actualizará `PROJECT_STATUS.md` después de las validaciones correspondientes y antes del reporte final. Reflejará el código realmente inspeccionado y distinguirá cambios pendientes de commit y publicados. Conservará información relevante de fases anteriores y registrará exclusivamente resultados, aprobaciones, commits, pruebas, revisiones y contribuciones reales. No incluir credenciales, secretos, información empresarial ni datos sensibles. El documento complementa, no sustituye, especificaciones y evidencias.

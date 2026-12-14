@@ -1,0 +1,12 @@
+Ramas observadas antes de los cambios de auditoría
+Comando: git -c "safe.directory=C:/Users/stela/Documents/II SEMESTRE 2026/TE_II/Semestral/CobraTo" branch -a -vv
+Código de salida: 0
+
+* develop                                       b732287 [origin/develop] docs(agent-coordinator): documentar trazabilidad de GitHub
+  feature/COB-002-prototipo                     3dcd0d8 [origin/feature/COB-002-prototipo] docs(agent-reviewer): registrar revisión y demo COB-013
+  fix/COB-013-etiquetas-contexto                e038736 [origin/fix/COB-013-etiquetas-contexto] fix(agent-dev): corregir etiquetas y contexto COB-013
+  main                                          0b8552e [origin/main] docs(agent-analyst): documentar descubrimiento inicial COB-001
+  remotes/origin/develop                        b732287 docs(agent-coordinator): documentar trazabilidad de GitHub
+  remotes/origin/feature/COB-002-prototipo      3dcd0d8 docs(agent-reviewer): registrar revisión y demo COB-013
+  remotes/origin/fix/COB-013-etiquetas-contexto e038736 fix(agent-dev): corregir etiquetas y contexto COB-013
+  remotes/origin/main                           0b8552e docs(agent-analyst): documentar descubrimiento inicial COB-001
