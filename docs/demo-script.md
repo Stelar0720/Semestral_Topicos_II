@@ -15,14 +15,14 @@ El 13 de diciembre de 2026 se ejecutó el recorrido de cartera, alerta, promesa,
 
 | Elemento | Estado | Evidencia real / pendiente |
 |---|---|---|
-| Repositorio Git | Completo | Repositorio local independiente; sin remoto |
-| Ramas | Parcial | main, develop y feature; integración y aceptación final pendientes |
-| Issues | Parcial | Historias locales COB en backlog; no publicados |
+| Repositorio Git | Completo | Repositorio público vinculado y ramas publicadas; ver github-evidence.md |
+| Ramas | Parcial | main, develop, feature y fix publicadas; aceptación final pendiente |
+| Issues | Parcial | 16 issues retrospectivos publicados y asociados al Project; validación final pendiente |
 | Commits humanos y agentes | Parcial | Commits reales de documentación y agentes; aprobación humana registrada en log, sin commit humano atribuido falsamente |
-| PR o equivalente | Parcial | Revisión independiente local en `review.md`; PR remoto no creado |
+| PR o equivalente | Parcial | Revisión local en `review.md` y PR borrador #17; sin fusión ni aprobación |
 | Historial de cambios | Completo | CHANGELOG y commits locales |
 | Pruebas unitarias | Completo | pytest de reglas, pagos y fronteras; resultados en review.md |
-| Pruebas automatizadas | Parcial | pytest local y workflow; CI remoto sin ejecutar |
+| Pruebas automatizadas | Parcial | pytest local y workflow en develop; GitHub Actions sin ejecuciones registradas |
 | Modelo de datos | Completo | SQLAlchemy y specs/data-model.md |
 | Arquitectura original y final | Parcial | Auditoría original y arquitectura implementada documentadas; pendiente validación final |
 | README | Completo | Instalación, inicialización, ejecución, pruebas y restauración |

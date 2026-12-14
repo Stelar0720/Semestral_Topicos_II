@@ -1,5 +1,15 @@
 # AI Development Log
 
+## 2026-12-13 — fase 2.5, organización de GitHub
+- Participantes: Jack García, director; asistente principal Codex (GPT-6 según instrucciones del entorno). Sin nuevas intervenciones de agentes independientes en esta fase.
+- Objetivo e instrucción: vincular el repositorio proporcionado, publicar ramas existentes, crear Project, issues, etiquetas y PR de revisión; sin funciones nuevas ni fusión.
+- Archivos analizados: README, AGENTS, CHANGELOG, specs, backlog, log, revisión, workflow, `.gitignore` e historial Git. Archivos actualizados: README, backlog, log, matriz, revisión y `github-evidence.md`.
+- Resultado: repositorio público vinculado; cuatro ramas publicadas; Project privado 5 con vista Kanban, campos y 16 issues retrospectivos; PR borrador 17. Commits originales se conservaron.
+- Validación: cuenta autenticada y permisos administrativos verificados; listado de objetos históricos, búsqueda de patrones comunes de secretos, exclusiones de base y entorno virtual, campos del Project y estado de Actions. No se ejecutaron pruebas nuevas en esta fase; constan 23 aprobadas localmente en fase 2.
+- Errores y correcciones: una mutación masiva de campos excedió el límite de recursos de GitHub; seis asignaciones restantes se completaron en una segunda operación y se verificó el tablero. GitHub no lista ejecuciones ni workflow en la rama predeterminada; pendiente de integración autorizada.
+- Decisiones humanas: Jack proporcionó la URL y autorizó publicación y organización, sin autorizar fusión de PR. Los metadatos Git existentes usan la identidad configurada de Jack; las contribuciones de agentes se documentan sin reescribir autoría.
+- Próximo paso: auditoría final, verificación visual, revisión del PR y decisión del director.
+
 ## 2026-12-13 — descubrimiento y preparación
 - Participantes: Jack García, director (solicitud y requisitos); asistente principal Codex; agentes independientes Analyst, Architect y Reviewer lanzados en esta sesión. Modelo de la sesión: GPT-6 según instrucciones del entorno; identidad/versiones específicas de los agentes no expuestas, heredaron modelo del principal. Developer y QA son roles previstos, no agentes ejecutados en esta fase.
 - Objetivo: auditar referencia y preparar especificaciones y backlog sin desarrollar aplicación.

@@ -31,7 +31,7 @@ Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rech
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La suite usa una base temporal aislada. El workflow de GitHub Actions está preparado, sin ejecución remota ni publicación. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [revisión](docs/review.md); [registro IA](docs/ai-log.md).
+La suite usa una base temporal aislada. El workflow está publicado en `develop`; GitHub Actions aún no presenta ejecuciones. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [revisión](docs/review.md); [registro IA](docs/ai-log.md); [evidencia GitHub](docs/github-evidence.md).
 
 ## Alcance y precauciones
 
@@ -39,4 +39,4 @@ Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponer
 
 ## Git
 
-`main` mantiene la base estable inicial; `develop` integra cambios revisados; `feature/*` y `fix/*` identifican trabajo por historia. No hay remoto ni issues publicados. Las revisiones locales y contribuciones reales se registran en `docs/review.md` y `docs/ai-log.md`; los mensajes de commit describen roles y no sustituyen la identidad Git real.
+Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II. El [Project](https://github.com/users/Stelar0720/projects/5) organiza issues creados después del desarrollo inicial. `main` conserva la base estable inicial; `develop` integra cambios revisados; `feature/*` y `fix/*` identifican trabajo por historia. El [PR borrador #17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) propone integrar develop en main y no ha sido fusionado. Las revisiones locales y contribuciones reales se registran en `docs/review.md` y `docs/ai-log.md`; los mensajes de commit describen roles y no sustituyen la identidad Git real.

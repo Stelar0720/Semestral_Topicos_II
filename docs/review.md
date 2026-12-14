@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-13. Reviewer independiente examinó backend, reglas, semilla, interfaz y pruebas sin modificar archivos; coordinador verificó hallazgos y Developer corrigió los tres primeros. No se ha creado un PR remoto.
 
+Actualización de fase 2.5: el [PR #17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) es posterior a esta revisión local y sigue en borrador, sin aprobación ni fusión. La auditoría final se sigue en el [issue #8](https://github.com/Stelar0720/Semestral_Topicos_II/issues/8).
+
 | Hallazgo | Resultado |
 |---|---|
 | Fecha arbitraria en evaluación podía mutar estados | Corregido: la evaluación persistente usa fecha local; prueba de regresión. |

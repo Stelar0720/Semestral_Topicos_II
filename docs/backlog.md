@@ -1,6 +1,6 @@
 # CobraTo — backlog priorizado e issues locales propuestos
 
-Estado de fase 2: Jack autorizó el prototipo y las prioridades P0/P1/P2 indicadas en su solicitud. Los issues siguientes son registros locales, sin publicación. COB-001 está autorizado; COB-002 a COB-013 cuentan con implementación o evidencia local y requieren validación visual y aprobación académica final. COB-014 queda excluido por decisión del director. P0: COB-002 a COB-007, COB-009 (alertas), COB-010 y COB-012; P1: COB-008, recordatorios de COB-009, COB-011 y COB-013; P2: exportaciones y mejoras secundarias no incluidas.
+Estado de fase 2.5: Jack autorizó el prototipo y su gestión en GitHub. Los issues COB-001 a COB-013 fueron creados retrospectivamente después de los commits; COB-014 permanece excluido. Los números y estados actuales se relacionan en [evidencia GitHub](github-evidence.md). COB-002 a COB-013 requieren validación visual y aceptación final. P0: COB-002 a COB-007, COB-009 (alertas), COB-010 y COB-012; P1: COB-008, recordatorios de COB-009, COB-011 y COB-013; P2: exportaciones y mejoras secundarias no incluidas. Las menciones históricas de «issue propuesto» en las historias reflejan la planificación previa a GitHub.
 
 ## COB-001 — Descubrimiento y aprobación
 
@@ -96,4 +96,10 @@ Estado de fase 2: Jack autorizó el prototipo y las prioridades P0/P1/P2 indicad
 ## COB-014 — Asistente MCP (excluido)
 
 - Estado: excluido por decisión expresa de Jack en fase 2. No implementar asistentes, LLM ni MCP en el producto. La IA y herramientas disponibles se limitan al proceso de desarrollo.
+
+## Pendientes posteriores
+
+- COB-015: auditoría final independiente; P0, Reviewer; depende de COB-012/013; [issue #8](https://github.com/Stelar0720/Semestral_Topicos_II/issues/8), Todo. Aceptación: hallazgos y resolución verificables.
+- COB-016: validación visual y ensayo de presentación; P0, Human; depende de COB-012/013; [issue #3](https://github.com/Stelar0720/Semestral_Topicos_II/issues/3), Todo. Aceptación: recorrido visual y observaciones de Jack.
+- COB-017: preparación de entrega académica; P1, Human; depende de COB-012/013; [issue #7](https://github.com/Stelar0720/Semestral_Topicos_II/issues/7), Todo. Aceptación: rúbrica, enlaces y entregables verificados.
 

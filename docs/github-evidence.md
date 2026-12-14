@@ -1,0 +1,45 @@
+# Evidencia de GitHub — fase 2.5
+
+- Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II
+- Project privado vinculado: https://github.com/users/Stelar0720/projects/5. Vista `Kanban` creada en formato tablero, estados Backlog, Todo, In Progress, In Review y Done; campos Priority, Phase y Responsible configurados.
+- Ramas publicadas sin force push: `main`, `develop`, `feature/COB-002-prototipo`, `fix/COB-013-etiquetas-contexto`.
+- PR borrador abierto: [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17), `develop` → `main`; sin fusionar ni revisión de GitHub atribuida. Revisión local previa: [review.md](review.md), commit `3dcd0d8`.
+
+## Correspondencia de historias
+
+Los 16 issues se crearon **después** del desarrollo inicial para documentar retrospectivamente el backlog y los pendientes. COB-014 permanece excluido; no se creó un issue para desarrollar esa función.
+
+| Historia | Issue | Estado del Project |
+|---|---|---|
+| COB-001 | [#15](https://github.com/Stelar0720/Semestral_Topicos_II/issues/15) | Done |
+| COB-002 | [#16](https://github.com/Stelar0720/Semestral_Topicos_II/issues/16) | In Review |
+| COB-003 | [#1](https://github.com/Stelar0720/Semestral_Topicos_II/issues/1) | In Review |
+| COB-004 | [#13](https://github.com/Stelar0720/Semestral_Topicos_II/issues/13) | In Review |
+| COB-005 | [#14](https://github.com/Stelar0720/Semestral_Topicos_II/issues/14) | In Review |
+| COB-006 | [#6](https://github.com/Stelar0720/Semestral_Topicos_II/issues/6) | In Review |
+| COB-007 | [#12](https://github.com/Stelar0720/Semestral_Topicos_II/issues/12) | In Review |
+| COB-008 | [#10](https://github.com/Stelar0720/Semestral_Topicos_II/issues/10) | In Review |
+| COB-009 | [#2](https://github.com/Stelar0720/Semestral_Topicos_II/issues/2) | In Review |
+| COB-010 | [#11](https://github.com/Stelar0720/Semestral_Topicos_II/issues/11) | In Review |
+| COB-011 | [#4](https://github.com/Stelar0720/Semestral_Topicos_II/issues/4) | In Review |
+| COB-012 | [#5](https://github.com/Stelar0720/Semestral_Topicos_II/issues/5) | In Review |
+| COB-013 | [#9](https://github.com/Stelar0720/Semestral_Topicos_II/issues/9) | In Review |
+| COB-015 | [#8](https://github.com/Stelar0720/Semestral_Topicos_II/issues/8) | Todo |
+| COB-016 | [#3](https://github.com/Stelar0720/Semestral_Topicos_II/issues/3) | Todo |
+| COB-017 | [#7](https://github.com/Stelar0720/Semestral_Topicos_II/issues/7) | Todo |
+
+Distribución verificada: 1 Done, 12 In Review, 3 Todo; Backlog e In Progress vacíos. Los issues permanecen abiertos, incluido el elemento Done, para evitar cierres automáticos prematuros.
+
+## Commits y participación
+
+`0b8552e` descubrimiento; `846b4b1` arquitectura; `a59f7c7` interfaz; `2a5395a` backend; `ca5a986` pruebas; `3dcd0d8` revisión y documentación; `e038736` correcciones. Los mensajes y `ai-log.md` describen la participación real de agentes. Los metadatos Git de estos commits registran la identidad configurada de Jack García; no significan que él escribiera personalmente cada cambio. No se alteró esa autoría ni se reescribió el historial. Jack definió requisitos, autorizó el desarrollo y solicitó esta organización; sus aprobaciones y validaciones aún pendientes no se presumen realizadas.
+
+## Integración continua
+
+Workflow `Tests`, archivo `.github/workflows/tests.yml`, publicado en `develop`, commit `e038736`; ejecuta `python -m pytest -q` en Python 3.13. Consulta de GitHub: Actions habilitado, `workflows` registrado en la rama predeterminada = 0, lista de ejecuciones vacía y PR sin checks. `main` aún no contiene el workflow, pues la integración está pendiente de autorización. No se declara éxito remoto. En fase 2 se registraron 23 pruebas locales aprobadas y una advertencia; ver `review.md`.
+
+## Revisión previa y limitaciones
+
+Se inspeccionaron los nombres de todos los objetos del historial y se buscaron patrones comunes de claves privadas y tokens sin coincidencias; no se garantiza detección exhaustiva de secretos. `.gitignore` excluye `.venv` y bases SQLite; ninguno figura entre los archivos versionados. La semilla usa datos ficticios y no se encontró código del módulo empresarial vecino entre los archivos del repositorio. El Project es privado aunque el repositorio es público; la visibilidad del Project puede requerir ajuste manual si debe presentarse a terceros.
+
+Pendientes: validación visual y de reglas por Jack, auditoría final, ejecución real de CI, decisión sobre el PR y entrega académica. No se fusionó ningún PR ni se modificó el historial para simular cronología.
