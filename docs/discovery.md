@@ -1,0 +1,27 @@
+# CobraTo — auditoría de descubrimiento — 2026-12-13
+
+Inspección estática, sin ejecutar Odoo ni sus pruebas. Rutas relativas al directorio que contiene `CobraTo`. La referencia contiene `models`, `views`, `controllers`, `wizard`, `data`, `report`, `security`, `static`, `migrations` y `tests`; manifiesto y README describen Odoo 18. La presencia de código no certifica funcionamiento en producción. Prioridad P0: mínimo solicitado; P1: apoyo; P2: opcional/propuesta.
+
+| Funcionalidad | Archivo de referencia | Comportamiento actual observado | Dependencias | Estrategia de adaptación | Prioridad | Observaciones |
+|---|---|---|---|---|---|---|
+| Dashboard | `../cobros/models/account_move.py`, `static/src/js/dashboard.js`, `static/src/xml/dashboard.xml` | KPIs, antigüedad, clientes críticos, recordatorios y alertas | ORM, SQL, OWL, servicios web | reconstruir interfaz y consultas deterministas | P0 | código presente; no ejecutado; revisar filtros de pago |
+| Clientes | `../cobros/models/res_partner.py`, `views/res_partner_collection.xml` | contadores, saldo y accesos a gestiones | res.partner, facturas y moneda Odoo | entidad propia y detalle | P0 | no copiar datos |
+| Facturas y saldos | `../cobros/models/account_move.py` | vencimiento y saldo residual contable | account.move/contabilidad | facturas y saldo calculado con pagos | P0 | motor contable de origen externo al módulo |
+| Antigüedad | `../cobros/models/account_statement.py`, `models/account_move.py` | vigente y bandas 1–7, 8–15, 16–30, 31–60, >60 | contabilidad y fecha | reglas únicas con fecha de corte | P0 | conciliar resultados entre vistas |
+| Pagos | `../cobros/models/account_statement.py` | consulta pagos y conciliación disponibles en Odoo | account.payment y contabilidad | implementar registro y validación propios | P0 | no se identificó motor autónomo en módulo |
+| Condiciones 0/15/30/45/60 | `../cobros/models/account_move.py` | usa fecha de vencimiento existente | plazos Odoo | crear regla propia de días calendario | P0 | no se encontró motor específico de las cinco condiciones |
+| Promesas | `../cobros/models/payment_promise.py`, `models/collection_alert.py` | estados manuales y evaluación de vencidas | modelos, chatter, cron Odoo | entidad y reglas explícitas | P0 | factura opcional en origen; pagada no se cumple automáticamente |
+| Alertas | `../cobros/models/collection_alert.py`, `data/cron.xml` | cinco generadores en cron maestro, estados y deduplicación | ir.cron, configuración, mail, bus | servicio idempotente, indicadores locales | P0 | existen tipos adicionales declarados; generadores específicos no verificados |
+| Recordatorios | `../cobros/models/collection_reminder.py`, `wizard/reminder_scope_wizard.py` | gestión y envío mediante plantillas | mail, wizard, actividades | registro con notificación simulada | P0 | configuración de creación automática no demuestra por sí sola tarea registrada |
+| Políticas | `../cobros/models/housthink_cobros_config.py`, `views/housthink_cobros_config.xml` | parámetros de umbral y recordatorio | ir.config_parameter | configuración persistente propia | P0 | valores son referencia, sujetos a aprobación |
+| Restricción de crédito | `../cobros/models/res_partner.py`, `views/client_validation.xml` | validación de cliente y controles de interfaz | res.partner y vistas | diseñar restricción propia y auditoría | P0 | no se identificó un motor de bloqueo crediticio equivalente al solicitado |
+| Estados de cuenta/reportes | `../cobros/models/account_statement.py`, `report/`, `controllers/download_aging.py` | estado interactivo, PDF y descarga ZIP | QWeb, ReportController, Odoo | adaptar conceptos; exportación pendiente de alcance | P2 | notas de crédito y multimoneda requieren conciliación |
+| Seguridad y empresa | `../cobros/security/security.xml`, `security/ir.model.access.csv` | grupos, ACL y reglas por compañía | seguridad Odoo | diseñar permisos independientes si se aprueba | P1 | no heredar permisos contables |
+| Automatizaciones | `../cobros/data/cron.xml`, `models/collection_alert.py` | un cron diario llama evaluaciones; habilitación configurable | ir.cron | comando local reproducible | P0 | no se identificó cron independiente de promesas |
+| Pruebas | `../cobros/tests/` | 27 módulos de pruebas de modelos, crons, dashboard, seguridad y reportes | odoo.tests y BD Odoo | rediseñar escenarios con pytest | P0 | presentes, no ejecutadas; resultados desconocidos |
+
+## Dependencias a descartar
+Odoo y sus ORM/modelos, servicios `mail`, `bus`, `ir.cron`, vistas XML/OWL, QWeb, módulos `base`, `account`, `mail`, `web`, `contacts`, `base_setup`, `sale` del manifiesto y esquema PostgreSQL original. Reutilización únicamente conceptual: flujos, bandas, tipos de alerta y organización visual; implementación, datos, archivos empresariales y credenciales no se copian.
+
+## Limitaciones y diferencias observadas
+El README y AGENTS del original son intención/documentación, no evidencia de ejecución. Cron de promesas es parte del maestro y no marca automáticamente cumplida una factura pagada. Los rangos de antigüedad del estado interactivo difieren de algunos rangos descritos en documentación de informes. El dashboard puede agregar monedas y el estado podría descontar notas de crédito sobre residual ya conciliado: investigar antes de adoptar. Diseño visual observado mediante XML/SCSS, sin ejecución ni captura de pantalla. No se inspeccionaron datos operativos ni credenciales.
