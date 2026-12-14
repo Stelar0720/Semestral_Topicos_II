@@ -7,7 +7,7 @@ from .models import Alert, Client, Invoice, Payment, Policy, Promise, Reminder, 
 def policy(db: Session) -> Policy:
     p = db.get(Policy, 1)
     if p is None:
-        p = Policy(id=1, grace_days=0, critical_days=60, block_days=30, lift_days=0, preventive_days=7)
+        p = Policy(id=1, grace_days=0, critical_days=60, block_days=30, lift_days=29, preventive_days=7)
         db.add(p)
         db.flush()
     return p

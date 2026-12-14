@@ -74,7 +74,7 @@ def test_partial_full_and_excess_payments_affect_dashboard(client):
 
 
 def test_aging_boundaries_and_dashboard_totals(client):
-    today = date(2026, 12, 13)
+    today = date.today()
     policy = client.get("/api/policy").json()
     policy["block_days"] = 3650
     assert client.put("/api/policy", json=policy).status_code == 200

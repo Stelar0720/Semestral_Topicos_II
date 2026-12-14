@@ -132,7 +132,10 @@ def save(db):
 
 @app.get("/api/dashboard")
 def dashboard(as_of: Optional[date] = None, db: Session = Depends(get_db)):
-    result = s.dashboard(db, as_of or date.today())
+    today = date.today()
+    if as_of is not None and as_of != today:
+        raise HTTPException(422, "Solo se admite la fecha actual; la consulta histórica no está disponible")
+    result = s.dashboard(db, today)
     db.commit()
     return result
 
@@ -206,10 +209,14 @@ def create_payment(invoice_id: int, data: PaymentInput, db: Session = Depends(ge
     except IntegrityError:
         db.rollback()
         raise HTTPException(409, "Referencia de pago duplicada")
-    promise = db.scalar(select(Promise).where(Promise.invoice_id == invoice_id, Promise.state == "active").order_by(Promise.id))
+    # Each payment contributes to at most one eligible commitment. A specific
+    # invoice promise takes priority over a general client promise; any excess
+    # does not roll over to another promise.
+    eligible = (Promise.state == "active", Promise.created_date <= data.date, Promise.due_date >= data.date)
+    promise = db.scalar(select(Promise).where(Promise.invoice_id == invoice_id, *eligible).order_by(Promise.id))
     if not promise:
-        promise = db.scalar(select(Promise).where(Promise.client_id == inv.client_id, Promise.invoice_id.is_(None), Promise.state == "active").order_by(Promise.id))
-    if promise and promise.created_date <= data.date <= promise.due_date:
+        promise = db.scalar(select(Promise).where(Promise.client_id == inv.client_id, Promise.invoice_id.is_(None), *eligible).order_by(Promise.id))
+    if promise:
         promise.paid_cents += min(data.amount_cents, promise.amount_cents - promise.paid_cents)
     db.expire(inv, ["payments"])
     s.evaluate(db, date.today())

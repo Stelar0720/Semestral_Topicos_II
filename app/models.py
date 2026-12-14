@@ -89,5 +89,5 @@ class Policy(Base):
     grace_days: Mapped[int] = mapped_column(Integer, default=0)
     critical_days: Mapped[int] = mapped_column(Integer, default=60)
     block_days: Mapped[int] = mapped_column(Integer, default=30)
-    lift_days: Mapped[int] = mapped_column(Integer, default=0)
+    lift_days: Mapped[int] = mapped_column(Integer, default=29)
     preventive_days: Mapped[int] = mapped_column(Integer, default=7)
