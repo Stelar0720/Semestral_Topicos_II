@@ -10,7 +10,7 @@ Las correcciones se hicieron en `fix/COB-008-promesas-fechas`, basada en `e8473a
 |---|---|---|
 | P-001 | selección de cliente incorrecta | Corregida en `app/static/app.js`, revisada en navegador y con regresión de QA; issues #21 y #10 |
 | P-002 | consulta histórica ambigua | Corregida: fechas no actuales rechazadas con 422; servicio interno conserva fecha controlada; #20, specs/api.md |
-| P-003 | main solo documentación y CI sin ejecución | Parcial: workflow preparado; PR #17 sin fusión ni ejecución remota comprobada |
+| P-003 | main solo documentación y CI sin ejecución | Parcial: Actions pasó en develop; PR #17 sigue sin fusionar y main conserva documentación inicial |
 | P-004 | sin validación visual | Parcial: recorrido Bosque y navegación comprobados en copia aislada; aceptación personal de Jack pendiente |
 | P-005 | diagramas pendientes | Parcial: final PNG/SVG/Draw.io creados y revisados; diagrama original enviado al profesor no localizado y solicitado a Jack |
 | P-006 | ZIP anterior contenía entorno virtual | Candidato `../CobraTo_Release_Candidate.zip` generado al cierre de la fase y sujeto a aceptación; no es entrega definitiva |
@@ -25,9 +25,9 @@ Las correcciones se hicieron en `fix/COB-008-promesas-fechas`, basada en `e8473a
 
 **Equipo real:** Developer Agent implementó y ajustó políticas; QA Agent hizo regresiones y ejecutó suite; Reviewer Agent revisó independientemente y detectó el ajuste 30/29; Architect Agent generó los diagramas y formulario; principal integró, probó instalación limpia y recorrido visual. Modelo heredado GPT-6 según instrucciones del entorno. `docs/human-acceptance.md` está sin firmar; el original del diagrama sigue solicitado a Jack. Ninguna revisión o aprobación humana adicional se presume.
 
-Los issues P-001 #21 y P-002 #20 permanecen abiertos y se movieron a In Review en el Project; la descripción del PR #17 se actualizó con validación y riesgos. En la última consulta, GitHub Actions seguía sin ejecuciones; no hay resultado remoto que declarar.
+Los issues P-001 #21 y P-002 #20 permanecen abiertos y se movieron a In Review en el Project; la descripción del PR #17 se actualizó con validación y riesgos. GitHub Actions `Tests` pasó en `develop` para `ee11dec`: 38 aprobadas y una advertencia en 2.46 s, Python 3.14.10; [ejecución 49375300051](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49375300051). GitHub también advirtió deprecaciones de Node en sus acciones; verificar ejecuciones posteriores al actualizar documentación.
 
-**Siguientes pasos:** Jack valida la interfaz y reglas con `docs/human-acceptance.md`, proporciona el diagrama original si está disponible y decide visibilidad del Project y autorización del PR. Ejecutar/verificar GitHub Actions cuando esté disponible. No integrar a main ni declarar entrega final sin autorización expresa.
+**Siguientes pasos:** Jack valida la interfaz y reglas con `docs/human-acceptance.md`, proporciona el diagrama original si está disponible y decide visibilidad del Project y autorización del PR. Verificar el último check antes de integrar. No integrar a main ni declarar entrega final sin autorización expresa.
 
 ## Instantánea histórica — fase 3
 

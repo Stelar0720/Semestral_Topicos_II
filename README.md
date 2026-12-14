@@ -31,7 +31,7 @@ Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rech
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La suite usa una base temporal aislada. El workflow de la fase 4 usa dependencias fijadas; GitHub Actions aún no presenta ejecuciones verificadas. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [validación fase 4](docs/phase4/VALIDACION.md); [aceptación de Jack](docs/human-acceptance.md); [evidencia GitHub](docs/github-evidence.md).
+La suite usa una base temporal aislada. El workflow de la fase 4 usa dependencias fijadas; GitHub Actions ejecutó 38 pruebas correctamente en `develop` para `ee11dec`. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [validación fase 4](docs/phase4/VALIDACION.md); [aceptación de Jack](docs/human-acceptance.md); [evidencia GitHub](docs/github-evidence.md).
 
 ## Alcance y precauciones
 

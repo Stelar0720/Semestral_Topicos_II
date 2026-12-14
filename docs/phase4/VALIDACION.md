@@ -26,3 +26,7 @@ Se registró una promesa de $100 y quedó cumplida; el saldo parcial persistió 
 ## Navegador
 
 El 14 de diciembre se abrió una copia temporal aislada en navegador. Se observó dashboard, ficha y factura de Bosque, su estado moroso/restringido, selección correcta de cliente y factura en promesa, mensajes de éxito, pagos de $100 y $3,700, saldo cero, historial y levantamiento; el dashboard final mostró $5,700 por cobrar y $3,700 vencidos. Se navegaron pantallas de promesas, recordatorios, alertas, políticas, facturas y clientes; consola consultada sin errores JavaScript en la sesión. Esta comprobación no cubre exhaustivamente todos los formularios, accesibilidad, tamaños de pantalla ni sustituye la aceptación de Jack. `favicon.ico` devolvió 404 en el registro del servidor, sin impedir la demo.
+
+## GitHub Actions
+
+El workflow `Tests` en `develop`, commit `ee11dec`, terminó correctamente en [ejecución 49375300051](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49375300051): Python 3.14.10 en Ubuntu, **38 passed, 1 warning in 2.46s**. El job y sus pasos finalizaron con éxito. Las acciones también imprimieron avisos sobre deprecaciones de Node; no se declara que se hayan corregido. El commit de documentación posterior requiere su propia verificación.

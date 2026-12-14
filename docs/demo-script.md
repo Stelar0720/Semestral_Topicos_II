@@ -26,7 +26,7 @@ El 13 de diciembre de 2026 se ejecutó el recorrido de cartera, alerta, promesa,
 | PR o equivalente | Parcial | Revisión local en `review.md` y PR borrador #17; sin fusión ni aprobación |
 | Historial de cambios | Completo | CHANGELOG y commits locales |
 | Pruebas unitarias | Completo | pytest de reglas, pagos y fronteras; resultados en review.md |
-| Pruebas automatizadas | Parcial | pytest local y workflow en develop; GitHub Actions sin ejecuciones registradas |
+| Pruebas automatizadas | Completo | pytest local y GitHub Actions: 38 aprobadas en develop para ee11dec; ver phase4/VALIDACION.md |
 | Modelo de datos | Completo | SQLAlchemy y specs/data-model.md |
 | Arquitectura original y final | Parcial | Diagrama final PNG/SVG/Draw.io creado; falta original enviado al profesor y validación final |
 | README | Completo | Instalación, inicialización, ejecución, pruebas y restauración |

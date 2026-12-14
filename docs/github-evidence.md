@@ -4,6 +4,8 @@
 
 Se crearon los issues [P-001 #21](https://github.com/Stelar0720/Semestral_Topicos_II/issues/21) y [P-002 #20](https://github.com/Stelar0720/Semestral_Topicos_II/issues/20), añadidos al Project con prioridad P1, responsable Developer Agent y estado In Review; siguen abiertos. Rama `fix/COB-008-promesas-fechas` publicada y avances integrados por fast-forward en `develop`: commits `c50bc02` y `87e37a1`. El PR #17 permanece abierto en borrador y se actualizó su descripción; sin checks en la consulta del 14 de diciembre. La visibilidad privada del Project no se modificó.
 
+Consulta posterior del 14 de diciembre: [Tests #49375300051](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49375300051) terminó correctamente en `develop` para `ee11dec`: Python 3.14.10, 38 pruebas aprobadas, una advertencia, 2.46 s. También terminó correctamente la ejecución para `87e37a1`. Las acciones GitHub registraron avisos de deprecación de Node. El estado de commits posteriores debe consultarse por separado.
+
 - Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II
 - Project privado vinculado: https://github.com/users/Stelar0720/projects/5. Vista `Kanban` creada en formato tablero, estados Backlog, Todo, In Progress, In Review y Done; campos Priority, Phase y Responsible configurados.
 - Ramas publicadas sin force push: `main`, `develop`, `feature/COB-002-prototipo`, `fix/COB-013-etiquetas-contexto`.
