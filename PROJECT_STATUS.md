@@ -4,7 +4,7 @@
 
 Jack autorizó las correcciones de fase 4 y las políticas iniciales: crédito 0/15/30/45/60 días, tolerancia 0, preventiva 7, bloqueo desde 30 y criticidad desde 60 días. La política inicial nueva levanta la restricción automática al bajar a 29 días; el umbral es configurable, y las restricciones manuales requieren acción explícita. Las bases existentes conservan su configuración: ajustar desde Configuración o restaurar conscientemente solo la demo marcada. Se excluyen Odoo, LLM/chatbots de producto y servicios externos. La atribución detallada elegida es una sola promesa elegible por pago, específica antes que general, sin repartir excedentes; queda a disposición de Jack para revisión.
 
-La rama de trabajo es `fix/COB-008-promesas-fechas`, basada en `e8473a6`. El commit funcional `c50bc02` corrige P-001/P-002 y el levantamiento inicial, y contiene pruebas de QA. La documentación y cierre se están preparando en commits posteriores; consultar `git status` y `git log` para el estado exacto. El PR #17 sigue borrador hacia `main`; sin autorización de fusión ni aceptación humana. La información anterior de fases 1–3 permanece más abajo como evidencia histórica, no como estado vigente.
+Las correcciones se hicieron en `fix/COB-008-promesas-fechas`, basada en `e8473a6`; el commit funcional `c50bc02` corrige P-001/P-002 y el levantamiento inicial y contiene pruebas de QA, y `87e37a1` documenta la arquitectura y validación. Ambos se integraron por avance rápido en `develop` y se publicaron; el PR #17 sigue borrador hacia `main`, sin autorización de fusión ni aceptación humana. Consultar `git status` y `git log` para actualizaciones posteriores. La información anterior de fases 1–3 permanece más abajo como evidencia histórica, no como estado vigente.
 
 | Incidencia | Antes | Estado de fase 4 / evidencia |
 |---|---|---|
@@ -13,7 +13,7 @@ La rama de trabajo es `fix/COB-008-promesas-fechas`, basada en `e8473a6`. El com
 | P-003 | main solo documentación y CI sin ejecución | Parcial: workflow preparado; PR #17 sin fusión ni ejecución remota comprobada |
 | P-004 | sin validación visual | Parcial: recorrido Bosque y navegación comprobados en copia aislada; aceptación personal de Jack pendiente |
 | P-005 | diagramas pendientes | Parcial: final PNG/SVG/Draw.io creados y revisados; diagrama original enviado al profesor no localizado y solicitado a Jack |
-| P-006 | ZIP anterior contenía entorno virtual | Candidato preparado al cierre de la fase; verificar inventario y ubicación en entrega |
+| P-006 | ZIP anterior contenía entorno virtual | Candidato `../CobraTo_Release_Candidate.zip` generado al cierre de la fase y sujeto a aceptación; no es entrega definitiva |
 | P-007 | documentación discordante | Parcial: specs y evidencias actualizadas; conservar matriz histórica y contrastar GitHub tras publicación |
 | P-008 | sin lock ni prueba limpia | Corregido para Windows/Python 3.14: `requirements-lock.txt`, instalación limpia, pip check, reinicio y restauración; esquema futuro sin migración automática |
 | P-009 | Project privado/atribución y aceptación | Parcial: no se cambió visibilidad ni autoría; acceso y aceptación de Jack pendientes |
@@ -24,6 +24,8 @@ La rama de trabajo es `fix/COB-008-promesas-fechas`, basada en `e8473a6`. El com
 **Validación real:** QA independiente reportó Python 3.14.3, 38 aprobadas, 0 fallidas/omitidas, 1 advertencia, 7.54 s; una ejecución posterior 38 aprobadas, 2 advertencias, 6.16 s, salida 0. En venv limpio: instalación fijada, `pip check` correcto y 38 aprobadas, 1 advertencia, 5.67 s. Bosque en datos ficticios: saldo $3,800 → $3,700 → $0, cartera $9,500 → $9,400 → $5,700 y crédito restringido → disponible; reinicio y reset en copia aislada comprobados. Navegador revisó el recorrido y pantallas, sin errores JS registrados; falta aceptación de Jack. Ver `docs/phase4/VALIDACION.md`.
 
 **Equipo real:** Developer Agent implementó y ajustó políticas; QA Agent hizo regresiones y ejecutó suite; Reviewer Agent revisó independientemente y detectó el ajuste 30/29; Architect Agent generó los diagramas y formulario; principal integró, probó instalación limpia y recorrido visual. Modelo heredado GPT-6 según instrucciones del entorno. `docs/human-acceptance.md` está sin firmar; el original del diagrama sigue solicitado a Jack. Ninguna revisión o aprobación humana adicional se presume.
+
+Los issues P-001 #21 y P-002 #20 permanecen abiertos y se movieron a In Review en el Project; la descripción del PR #17 se actualizó con validación y riesgos. En la última consulta, GitHub Actions seguía sin ejecuciones; no hay resultado remoto que declarar.
 
 **Siguientes pasos:** Jack valida la interfaz y reglas con `docs/human-acceptance.md`, proporciona el diagrama original si está disponible y decide visibilidad del Project y autorización del PR. Ejecutar/verificar GitHub Actions cuando esté disponible. No integrar a main ni declarar entrega final sin autorización expresa.
 

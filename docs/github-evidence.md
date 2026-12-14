@@ -2,7 +2,7 @@
 
 ## Actualización de fase 4
 
-Se crearon los issues [P-001 #21](https://github.com/Stelar0720/Semestral_Topicos_II/issues/21) y [P-002 #20](https://github.com/Stelar0720/Semestral_Topicos_II/issues/20), añadidos al Project con prioridad P1 y responsable Developer Agent. Rama local `fix/COB-008-promesas-fechas`, commit funcional `c50bc02`; la integración y publicación deben verificarse antes de afirmar su estado. El PR #17 permanecía abierto en borrador, sin checks, en la consulta del 14 de diciembre. La visibilidad privada del Project no se modificó.
+Se crearon los issues [P-001 #21](https://github.com/Stelar0720/Semestral_Topicos_II/issues/21) y [P-002 #20](https://github.com/Stelar0720/Semestral_Topicos_II/issues/20), añadidos al Project con prioridad P1, responsable Developer Agent y estado In Review; siguen abiertos. Rama `fix/COB-008-promesas-fechas` publicada y avances integrados por fast-forward en `develop`: commits `c50bc02` y `87e37a1`. El PR #17 permanece abierto en borrador y se actualizó su descripción; sin checks en la consulta del 14 de diciembre. La visibilidad privada del Project no se modificó.
 
 - Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II
 - Project privado vinculado: https://github.com/users/Stelar0720/projects/5. Vista `Kanban` creada en formato tablero, estados Backlog, Todo, In Progress, In Review y Done; campos Priority, Phase y Responsible configurados.

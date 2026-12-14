@@ -8,6 +8,7 @@
 - Validación: QA, 38 aprobadas y una advertencia; instalación nueva de Python 3.14, pip check y 38 aprobadas; prueba de persistencia/reinicio/reset; navegador con Bosque y copia temporal. Se observaron $3,800 → $3,700 → $0 y levantamiento, sin errores JS registrados. Detalle: docs/phase4/VALIDACION.md.
 - Errores y limitaciones: primer intento de instalación falló por red del sandbox; segundo encontró permisos del directorio compartido de pytest; repetición con temporal propio pasó. Una verificación posterior tuvo advertencia adicional de caché. La visualización no sustituye la aceptación humana; CI remoto sin resultado conocido.
 - Git/decisiones: rama fix/COB-008-promesas-fechas, commit funcional c50bc02; issues P-001 #21 y P-002 #20 creados para trazabilidad. PR #17 no fusionado; Project conserva visibilidad privada. Próximo paso: Jack revisa formulario, diagrama original y autorización de integración.
+- Seguimiento del 14 de diciembre: `87e37a1` documenta arquitectura y pruebas; los commits se publicaron en la rama fix y se integraron por fast-forward en develop. Issues #20/#21 actualizados y puestos en In Review; descripción del PR #17 actualizada, sin fusión. El candidato ZIP se prepara en la carpeta Semestral y debe revisarse antes de la entrega.
 
 ## 2026-12-13 — verificación de ramas y publicación de auditoría
 - Participantes: Jack García y asistente principal Codex (GPT-6 según instrucciones del entorno). Objetivo e instrucción: verificar avisos «Compare & pull request» de COB-002/COB-013 y actualizar GitHub con la auditoría ya realizada.
