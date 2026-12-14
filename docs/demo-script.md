@@ -1,34 +1,36 @@
-# CobraTo — guion propuesto y trazabilidad académica
+# CobraTo — demostración y trazabilidad académica
 
-## Recorrido futuro, aún no ejecutado
-1. Iniciar aplicación local y cargar datos ficticios aprobados.
-2. Mostrar cliente, factura y condición; comprobar vencimiento y banda en dashboard.
-3. Registrar pago parcial y completo; verificar saldo e indicadores.
-4. Registrar promesa, evaluar alertas y mostrar recordatorio simulado.
-5. Mostrar política y restricción con aplicación y levantamiento por una persona.
-6. Si se aprueba MCP, mostrar explicación de cifras calculadas por el servidor y funcionamiento sin proveedor.
-7. Presentar pruebas reales, historial y trazabilidad. No afirmar ejecución hasta que ocurra.
+## Recorrido de presentación
+
+1. Inicializar la demo y arrancar el servidor siguiendo README; abrir el dashboard.
+2. Entrar en Clientes y seleccionar **Bosque Digital (demo)**, moroso y restringido. Consultar factura vencida, historial de restricciones y alertas.
+3. Crear una promesa asociada a la factura por un importe no superior a su saldo. Registrar un pago parcial igual al importe de la promesa; revisar saldo, cumplimiento e indicadores.
+4. Registrar el pago del saldo restante y comprobar el levantamiento automático de la restricción por política y su historial.
+5. Consultar recordatorios y simular una notificación; revisar su historial. Mostrar políticas y pruebas.
+6. Detener el servidor y restaurar la demo con el comando de README antes de repetir.
+
+El 13 de diciembre de 2026 se ejecutó el recorrido de cartera, alerta, promesa, pagos, indicadores y levantamiento mediante solicitudes HTTP contra el servidor local; la demo se restauró después. El navegador del entorno no estuvo disponible, por lo que falta la comprobación visual y de interacción por Jack. Los montos y fechas son ficticios y relativos al día de ejecución.
 
 ## Matriz de cumplimiento
 
 | Elemento | Estado | Evidencia real / pendiente |
 |---|---|---|
-| Repositorio Git | Parcial | repositorio local independiente inicializado y raíz verificada; sin commits ni remoto |
-| Ramas | Pendiente | Git inicializó `master` sin commits; ramas propuestas aún no creadas |
-| Issues | Parcial | propuestas locales en backlog; no publicados |
-| Commits humanos y agentes | Pendiente | convención propuesta; sin commits de este proyecto |
-| PR o equivalente | Pendiente | proceso propuesto, sin revisión de cambio integrado |
-| Historial de cambios | Parcial | CHANGELOG documental inicial; historial Git pendiente |
-| Pruebas unitarias | Pendiente | escenarios diseñados; ninguna prueba nueva ejecutada |
-| Pruebas automatizadas | Pendiente | estrategia pytest/CI propuesta; CI no configurada |
-| Modelo de datos | Parcial | modelo conceptual propuesto, no implementado |
-| Arquitectura original y final | Parcial | referencia auditada y arquitectura propuesta, no final aprobada |
-| README | Completo | README inicial de fase; instalación de aplicación pendiente |
-| AI Development Log | Parcial | intervención inicial registrada; seguimiento futuro pendiente |
-| Especificaciones | Parcial | documentos preparados; decisiones y aprobación pendientes |
-| Multiagentes | Parcial | agentes independientes reales de análisis, arquitectura y revisión; desarrollo y QA aún no ejecutados |
-| Skills | Parcial | cuatro guías locales propuestas; aplicación y validación futuras |
-| MCP cuando corresponda | Pendiente | evaluación propuesta; sin integración ni decisión |
-| Demostración funcional | Pendiente | guion propuesto; aplicación inexistente |
+| Repositorio Git | Completo | Repositorio local independiente; sin remoto |
+| Ramas | Parcial | main, develop y feature; integración y aceptación final pendientes |
+| Issues | Parcial | Historias locales COB en backlog; no publicados |
+| Commits humanos y agentes | Parcial | Commits reales de documentación y agentes; aprobación humana registrada en log, sin commit humano atribuido falsamente |
+| PR o equivalente | Parcial | Revisión independiente local en `review.md`; PR remoto no creado |
+| Historial de cambios | Completo | CHANGELOG y commits locales |
+| Pruebas unitarias | Completo | pytest de reglas, pagos y fronteras; resultados en review.md |
+| Pruebas automatizadas | Parcial | pytest local y workflow; CI remoto sin ejecutar |
+| Modelo de datos | Completo | SQLAlchemy y specs/data-model.md |
+| Arquitectura original y final | Parcial | Auditoría original y arquitectura implementada documentadas; pendiente validación final |
+| README | Completo | Instalación, inicialización, ejecución, pruebas y restauración |
+| AI Development Log | Parcial | Intervenciones reales y decisiones registradas; seguimiento continuo pendiente |
+| Especificaciones | Parcial | Documentadas y actualizadas; validación de Jack pendiente |
+| Multiagentes | Parcial | Architect, Developer, QA y Reviewer reales; aceptación humana pendiente |
+| Skills | Parcial | Guías locales empleadas; mejora continua pendiente |
+| MCP cuando corresponda | Parcial | Sin MCP en producto por decisión humana; uso de herramientas del entorno documentado en log |
+| Demostración funcional | Parcial | Flujo HTTP real verificado; recorrido visual y aceptación de Jack pendientes |
 
-Completo solo indica que el artefacto inicial solicitado existe, no la finalización del proyecto académico.
+Completo significa evidencia disponible para ese elemento, no aprobación total del proyecto.

@@ -1,18 +1,14 @@
-# Reglas de negocio
+# Reglas de negocio implementadas
 
-## Recuperadas del código de referencia, no aprobadas automáticamente
-- `../cobros/models/account_move.py`: días de atraso `max(hoy - vencimiento, 0)`; saldo pendiente proviene de residual contable de Odoo.
-- `account_statement.py` y dashboard clasifican vigente, 1–7, 8–15, 16–30, 31–60 y más de 60 días; el vencimiento de hoy no está vencido. No asumir que otras vistas/reportes usan las mismas bandas sin verificar.
-- `collection_alert.py`: alerta por vencimiento a partir de 30 días y crítica a partir de 60 por defecto; preventiva hasta 7 días antes, excluyendo hoy; deduplicación de alertas activas. Hay además alertas por ausencia de gestión, saldo alto y promesa incumplida. `data/cron.xml` registra un cron diario maestro.
-- `payment_promise.py`: vencimiento de la promesa no anterior a su fecha; acciones manuales cumplida/incumplida/cancelada. El cron marca incumplida una promesa pendiente vencida salvo factura pagada/en pago; esta excepción no la marca cumplida automáticamente, y una promesa sin factura puede quedar incumplida. No extrapolar al nuevo diseño sin aprobación.
+El código de `app/services.py` y `app/main.py` es la referencia de esta versión. Las reglas son simplificaciones académicas, pendientes de validación por Jack; no se presentan como política empresarial aprobada.
 
-## Propuestas a aprobar
-1. Fecha de vencimiento = fecha de emisión + 0, 15, 30, 45 o 60 días calendario; inmediato = 0; fecha explícita se congela en factura. Atraso solo si fecha de corte > vencimiento y saldo > 0.
-2. Saldo = importe original menos pagos aplicados; registrar montos positivos, en centavos, no superiores al saldo, en una transacción. Sin notas de crédito en primera versión propuesta; no borrar pagos sin auditoría.
-3. Moroso = cliente con al menos una factura vencida con saldo positivo; crítico desde umbral configurable. Las bandas son mutuamente excluyentes y suman el saldo pendiente.
-4. Promesa ligada a factura; cumplida si pagos atribuibles desde la creación alcanzan el monto prometido hasta su vencimiento; incumplida después de esa fecha si no se cumplió. Decidir pagos anteriores, parciales y promesas múltiples antes de implementar.
-5. Alertas idempotentes por entidad y tipo mientras estén activas; una corrida repetida no duplica. Recordatorios simulados registran fecha, contenido y estado sin envío externo.
-6. Restricción sugerida ante umbral configurado; aplicación y levantamiento requieren acción humana explícita registrada, según reglas deterministas. Decidir alcance de bloqueo y excepciones. El producto no incluye IA.
-7. Políticas incluyen días preventivos, umbral de mora y crítico, reglas de restricción; validar rangos y registrar cambios. Definir zona horaria y fecha de corte.
+- La fecha de vencimiento se calcula al crear factura: emisión más 0, 15, 30, 45 o 60 días calendario, según la condición del cliente. Cambios posteriores del cliente no modifican el vencimiento almacenado.
+- Saldo = total en centavos menos pagos. Se rechazan pagos no positivos, superiores al saldo, con referencia duplicada, anteriores a emisión o futuros. El pago se registra con transacción y bloqueo de escritura SQLite.
+- Atraso = máximo entre cero y días desde vencimiento, si hay saldo. Hoy pertenece a vigente. Bandas: vigente, 1–7, 8–15, 16–30, 31–60 y más de 60. Para morosidad se exige que el atraso supere los días de tolerancia configurados; una factura puede figurar vencida en su estado antes de superar esa tolerancia.
+- La política inicial establece tolerancia 0, crítico 60, bloqueo 30, levantamiento 0 y preventivo 7 días. Se valida que el umbral de levantamiento sea menor que el de bloqueo.
+- Se generan alertas por mora después de tolerancia y por vencimiento próximo dentro del intervalo preventivo, incluido el día de vencimiento; se reutiliza una alerta por factura/tipo y se resuelve cuando deja de aplicar. La severidad crítica depende del umbral de días críticos.
+- Una restricción automática se aplica al alcanzar el umbral de bloqueo y se levanta al bajar al umbral configurado; ambos eventos quedan registrados. Una restricción manual permanece hasta levantamiento explícito, que también exige cumplir el umbral. Mientras exista restricción se impide crear facturas nuevas.
+- Una promesa puede ser por factura o general de cliente. Solo una activa por factura y una general por cliente. Los pagos registrados con fecha entre creación y vencimiento se atribuyen primero a promesa activa de factura y, si no existe, a una general. Se cumple al alcanzar el monto; se incumple después del vencimiento si no lo alcanzó. No se reparten excedentes de un pago entre promesas. Estas reglas requieren validación humana.
+- Recordatorios se registran y simulan con historial; no envían mensajes externos. El sistema usa la fecha local del servidor para evaluación; `as_of` de dashboard afecta la consulta y no cambia estados de promesas.
 
-Riesgos de referencia: SQL de alertas tiene unicidad que no distingue estado; su chequeo maneja facturas nulas por aplicación. Dashboard agrupa importes de distintas monedas y saldo alto también puede sumar sin conversión; estado de cuenta puede restar notas de crédito además del residual y requiere verificar conciliación. No reutilizar esas fórmulas sin validación.
+La referencia original contiene reglas y dependencias distintas, documentadas en `docs/discovery.md`; no se copiaron sus datos ni se presupone equivalencia funcional completa.

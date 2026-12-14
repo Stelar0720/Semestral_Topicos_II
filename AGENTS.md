@@ -1,6 +1,6 @@
 # Acuerdo de agentes
 
-Jack García dirige el proyecto, define requerimientos, aprueba decisiones y entregables y valida funciones. Las decisiones de alcance son propuestas hasta su aprobación. Detener la implementación hasta recibirla. Jamás modificar el módulo vecino ni copiar información o código empresarial; usar datos ficticios.
+Jack García dirige el proyecto, define requerimientos, aprueba decisiones y entregables y valida funciones. Autorizó la fase 2 y el stack como punto de partida; documentar las decisiones técnicas no definidas. Jamás modificar el módulo vecino ni copiar información o código empresarial; usar datos ficticios. El producto no incorpora chatbots, LLM ni MCP; las herramientas de IA se limitan al proceso de desarrollo.
 
 | Rol | Entradas | Responsabilidad y salida | Restricción |
 |---|---|---|---|

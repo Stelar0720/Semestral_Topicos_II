@@ -1,0 +1,18 @@
+# Revisión local independiente — COB-013
+
+Fecha: 2026-12-13. Reviewer independiente examinó backend, reglas, semilla, interfaz y pruebas sin modificar archivos; coordinador verificó hallazgos y Developer corrigió los tres primeros. No se ha creado un PR remoto.
+
+| Hallazgo | Resultado |
+|---|---|
+| Fecha arbitraria en evaluación podía mutar estados | Corregido: la evaluación persistente usa fecha local; prueba de regresión. |
+| Restricción manual podía levantarse automáticamente | Corregido: el evento manual se conserva hasta levantamiento explícito bajo política; prueba de regresión. |
+| Parámetro preventivo no generaba alertas | Corregido: alerta preventiva idempotente y resolución; pruebas. |
+| Inicializar servidor antes de semilla crea una base no marcada | Documentado en README: inicializar primero; el reset rechaza bases no marcadas. |
+| Reglas originales proponían acción humana para toda restricción | Decisión técnica de fase 2: la política aplica y levanta automáticamente restricciones automáticas; manuales requieren intervención humana. Documentada para validación del director. |
+| Etiquetas técnicas en alertas e historial | Corregidas en interfaz. |
+| Contexto de cliente tras guardar un formulario | Corregido en código: se vuelve a cargar el detalle; validación visual pendiente. |
+| Reparto de pagos en promesas generales | Se atribuye al primer compromiso activo elegible; cobertura adicional y validación de política pendientes. |
+
+## Evidencia de pruebas
+
+En Windows, Python 3.14, `.venv\Scripts\python.exe -m pytest -q`: **23 aprobadas, 1 advertencia** (Starlette depreca el uso de `httpx` con TestClient); CI remota no ejecutada. Una prueba de antigüedad falló durante el desarrollo porque la política bloqueó la creación de datos del escenario; QA ajustó la política del fixture y la suite posterior pasó. Se verificaron también `node --check app/static/app.js`, HTTP 200 del HTML y dashboard, y el recorrido HTTP descrito en demo-script. Falta validación visual porque el host del navegador no estuvo disponible. No se probó con datos reales ni se publicó nada.

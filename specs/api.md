@@ -1,23 +1,23 @@
-# API propuesta
+# API implementada
 
-Prefijo sugerido `/api`. JSON; montos en centavos enteros y fechas ISO 8601. Las reglas se ejecutan en servicios del servidor. El producto no incorpora LLM ni MCP. Contrato y manejo de autenticación sujetos a diseño y validación.
+Rutas en `app/main.py`; JSON con fechas ISO y montos en centavos. El detalle interactivo está disponible localmente en `/docs` cuando se ejecuta FastAPI.
 
-| Método y ruta | Propósito | Validaciones o resultado |
-|---|---|---|
-| GET /dashboard | indicadores y bandas | misma fecha de corte que cartera |
-| GET/POST /clients | listar/crear clientes ficticios | condición 0/15/30/45/60 |
-| GET /clients/{id} | detalle y cartera | 404 si no existe |
-| GET/POST /invoices | listar/crear facturas | cliente, total y fechas válidos |
-| GET /invoices/{id} | detalle y saldo calculado | 404 si no existe |
-| POST /invoices/{id}/payments | registrar pago | >0, ≤ saldo, referencia única; transacción |
-| GET/POST /promises | listar/crear promesas | factura, fechas y monto válidos |
-| POST /promises/{id}/cancel | cancelar | transición permitida |
-| GET /alerts | listar alertas | filtros por estado y tipo |
-| POST /alerts/{id}/resolve | atender/resolver | transición válida |
-| GET/POST /reminders | listar/crear recordatorio simulado | nunca envío externo |
-| GET/PUT /policy | consultar/actualizar políticas | rangos validados |
-| POST /clients/{id}/restrictions | aplicar restricción | acción humana y motivo |
-| POST /restrictions/{id}/lift | levantar restricción | acción humana y motivo |
-| POST /automation/evaluate | evaluación reproducible local | idempotente; fecha controlada |
+| Método y ruta | Operación |
+|---|---|
+| GET /api/dashboard | indicadores; admite `as_of` para consulta |
+| GET, POST /api/clients | listar y crear clientes |
+| GET, PUT /api/clients/{client_id} | detalle con facturas, pagos e historial; actualizar |
+| GET, POST /api/invoices | listar y crear facturas |
+| GET /api/invoices/{invoice_id} | detalle de factura |
+| POST /api/invoices/{invoice_id}/payments | registrar pago |
+| GET, POST /api/promises | listar y crear promesas |
+| GET, POST /api/reminders | listar y registrar recordatorios |
+| POST /api/reminders/{reminder_id}/simulate | simular notificación |
+| GET /api/reminders/{reminder_id}/history | consultar historial |
+| GET /api/alerts | listar alertas |
+| GET, PUT /api/policy | consultar o cambiar política |
+| POST /api/evaluate | evaluar con fecha actual del servidor |
+| POST /api/clients/{client_id}/restriction | restringir manualmente con motivo |
+| POST /api/clients/{client_id}/lift | levantar con motivo si la política lo permite |
 
-Errores propuestos: 404 para recurso inexistente, 422 para entradas inválidas, 409 para conflicto de saldo, duplicado o transición. El detalle de payloads, seguridad, paginación y concurrencia se cerrará al implementar y probar; esta especificación no acredita disponibilidad de endpoints.
+Validaciones devuelven 422, ausencia 404 y diversos conflictos 409. No hay rutas para cancelar promesas ni resolver alertas manualmente. No hay autenticación ni endpoints IA/MCP; el prototipo está destinado a uso local. La publicación de esta lista no equivale a probar cada ruta individualmente.

@@ -1,23 +1,18 @@
-# Aceptación y plan de pruebas — diseño, no ejecución
+# Aceptación y pruebas
 
-Los siguientes casos proponen comportamiento y requieren aprobación de las reglas relacionadas. QA implementará pytest aislado con fechas controladas y SQLite temporal; no hay resultados de ejecución en esta fase.
+QA reportó **23 pruebas automatizadas satisfactorias** para la implementación actual. La suite usa pytest, API de prueba y SQLite aislado; consultar `tests/` y el registro de ejecución para comandos y evidencia. Esta cifra no implica cobertura total ni aceptación académica por Jack. No se ha realizado revisión visual en navegador ni recorrido de presentación validado.
 
-| Escenario | Dado / cuando | Resultado esperado propuesto |
-|---|---|---|
-| Vencimientos | emisión y condiciones 0/15/30/45/60 | fechas correctas, incluidos cambio de mes y año |
-| Fronteras | corte antes, el mismo día y día posterior | vigente, vigente y 1 día vencido |
-| Bandas | atrasos 1,7,8,15,16,30,31,60,61 | una sola banda correcta y suma coherente |
-| Crédito | crear con cada condición y una inválida | fechas válidas; rechazar condición inválida |
-| Pago parcial | factura 10000 centavos y pago 4000 | saldo 6000, persiste tras recarga |
-| Pago completo | saldo 6000, pago 6000 | saldo cero; deja de figurar como morosa |
-| Saldo negativo | pago cero, negativo, duplicado o mayor al saldo; pagos concurrentes | rechazo sin cambios parciales ni saldo negativo |
-| Morosidad | cliente con facturas vigentes/vencidas y pagadas | moroso solo si existe saldo vencido positivo |
-| Alertas | corte y umbrales configurados; evaluación repetida | tipos y severidad correctos; no duplicar activas |
-| Promesas | pagos atribuibles cumplen/no cumplen monto y fecha pasa | cumplida/incumplida según política aprobada; probar parcial y sin pago |
-| Restricciones | umbral satisfecho y acción humana; luego levantar | historial de ambas acciones y motivo; sin bloqueo autónomo |
-| Dashboard | sumar datos de facturas y comparar bandas | total pendiente y vencido concilian con detalle, sin sumar monedas distintas |
-| Persistencia | crear y reiniciar proceso | clientes, pagos, políticas y estados se conservan |
-| Notificaciones | generar recordatorio | visible como simulado; ningún envío real |
-| Integración IA | adaptador ausente o proveedor falla | cartera funciona; IA no escribe ni determina importes |
+| Escenario | Criterio y evidencia |
+|---|---|
+| Vencimiento y condiciones | cinco condiciones y cambio de año; pruebas parametrizadas en `tests/test_collection_api.py` |
+| Antigüedad y morosidad | fronteras de bandas, totales y tolerancia; pruebas de API |
+| Pagos | parciales, completos, inválidos, duplicados y concurrentes; pruebas de API |
+| Alertas | idempotencia, preventiva y resolución por pago; pruebas de API |
+| Promesas | cumplimiento e incumplimiento; prueba de API con fecha controlada en base aislada |
+| Restricciones | bloqueo y levantamiento automático, bloqueo manual y levantamiento explícito; pruebas de API |
+| Dashboard | totales y bandas coherentes con cartera; pruebas de API |
+| Persistencia | consulta de archivo SQLite desde conexión nueva; prueba de API |
+| Recordatorios | simulación e historial; prueba de API |
+| Datos demo | semilla ficticia; `tests/test_demo_seed.py` |
 
-Estrategia adicional: pruebas de API con base temporal y migraciones, casos de permisos si se aprueban, recorrido manual con datos sintéticos y CI tras autorización de remoto. QA documentará comandos, entorno, resultado y fecha sin atribuir éxito previo. La suite original requiere Odoo y no fue ejecutada.
+Pendientes: revisión visual y accesibilidad, validación humana de reglas y recorrido completo, casos adicionales de promesas generales y condiciones temporales, migración de esquemas existentes y ejecución de CI si se autoriza. El módulo Odoo original y sus pruebas no se ejecutaron durante el descubrimiento.

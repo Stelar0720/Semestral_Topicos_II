@@ -1,18 +1,42 @@
-# CobraTo — preparación académica
+# CobraTo — gestión local de cobros
 
-Jack García · 1GS241 · Universidad Tecnológica de Panamá · Profesor Regis Rivera · entrega: 16 de diciembre de 2026.
+Prototipo académico de Jack García (1GS241), Universidad Tecnológica de Panamá, Tópicos Especiales II, profesor Regis Rivera. Gestiona clientes, facturas, pagos, promesas, recordatorios simulados, alertas, políticas y restricciones con datos ficticios. Es independiente de Odoo y de servicios externos; no incluye IA en el producto.
 
-El nombre oficial del proyecto y de su carpeta local es CobraTo.
+## Requisitos e instalación
 
-**Estado: descubrimiento y preparación. No existe aún una aplicación ejecutable.** El módulo vecino `../cobros` se consultó como referencia; no es una dependencia ni forma parte de este proyecto. Utilizar únicamente datos ficticios. La implementación, stack y alcance detallado requieren aprobación de Jack.
+Python 3.13 o 3.14 y pip. En PowerShell, desde esta carpeta:
 
-- [Descubrimiento y matriz](docs/discovery.md)
-- [Resultado y alcance](specs/outcome.md) · [Arquitectura](specs/architecture.md) · [Reglas](specs/business-rules.md) · [Modelo](specs/data-model.md) · [API](specs/api.md) · [Aceptación y pruebas](specs/acceptance-criteria.md)
-- [Backlog e issues propuestos](docs/backlog.md) · [Registro IA](docs/ai-log.md) · [Demostración y cumplimiento](docs/demo-script.md)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.seed
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-No hay instrucciones de instalación todavía: se definirán cuando se apruebe e implemente el prototipo. No copiar código empresarial, secretos ni datos reales.
+Abrir http://127.0.0.1:8000. En macOS/Linux utilizar `.venv/bin/python` en lugar de `.venv\Scripts\python.exe`. **Inicialice la demo antes de iniciar el servidor:** la aplicación crea tablas al arrancar y el inicializador se niega a modificar una base sin marca de demostración. El servidor usa por defecto `demo.db` en esta carpeta, ignorada por Git. Para otra base SQLite, configurar `DATABASE_URL`; el inicializador nunca la modifica.
 
-## Git propuesto
-Repositorio local independiente inicializado, sin commits ni remoto; Git creó inicialmente `master` sin commits. Se propone `main` estable, `develop` integración, `feature/COB-NNN-descripcion` y `fix/COB-NNN-descripcion`; aún no se han creado esas ramas. Por cada historia: issue propuesto, rama, revisión independiente y PR o revisión local equivalente antes de integrar. Los mensajes `docs(human): …`, `docs(agent-analyst): …`, `feat(agent-dev): …`, `test(agent-qa): …` o `review(agent-reviewer): …` describen contribuciones reales; no suplantan la identidad Git. No crear commits, ramas, issues ni remotos ficticios. La aprobación humana se registra solo cuando ocurra.
+## Restaurar la demostración
 
-En el entorno de preparación, Git advirtió que la carpeta pertenece al usuario del sandbox. Se verificó el repositorio usando `git -c safe.directory='<ruta absoluta de CobraTo>' status` sin modificar la configuración global; la persona que lo use debe evaluar su propia configuración de confianza.
+Detener primero el servidor y ejecutar:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.seed --reset
+```
+
+Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rechazan bases sin marca y enlaces simbólicos. La restauración elimina las modificaciones hechas a esa demo. No usar información real. Las fechas de la semilla son relativas al día actual. Si la aplicación se inició antes de la semilla y creó una base sin marcador, no se restaurará automáticamente; inspeccionar esa base y resolverla manualmente, sin borrar datos que se necesiten.
+
+## Pruebas
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+La suite usa una base temporal aislada. El workflow de GitHub Actions está preparado, sin ejecución remota ni publicación. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [revisión](docs/review.md); [registro IA](docs/ai-log.md).
+
+## Alcance y precauciones
+
+Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponerlo en red. No usar para operaciones reales ni información sensible. Las políticas de bloqueo y levantamiento se evalúan determinísticamente al iniciar, al cambiar el día y al registrar operaciones; las restricciones manuales requieren levantamiento explícito y cumplen la política. Las notificaciones solo se simulan. La base usa creación inicial de tablas con SQLAlchemy, sin migraciones Alembic: cambios futuros de esquema requieren una estrategia de migración. La validación visual en navegador queda pendiente por indisponibilidad del entorno de navegador.
+
+## Git
+
+`main` mantiene la base estable inicial; `develop` integra cambios revisados; `feature/*` y `fix/*` identifican trabajo por historia. No hay remoto ni issues publicados. Las revisiones locales y contribuciones reales se registran en `docs/review.md` y `docs/ai-log.md`; los mensajes de commit describen roles y no sustituyen la identidad Git real.
