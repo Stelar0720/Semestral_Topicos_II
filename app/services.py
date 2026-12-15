@@ -37,14 +37,16 @@ def invoice_dict(inv: Invoice, today: date) -> dict:
 
 def client_dict(client: Client, p: Policy, today: date) -> dict:
     overdue = sum(balance(i) for i in client.invoices if days_overdue(i, today) > p.grace_days)
+    causes = (["antiguedad"] if max_days(client, today) >= p.block_days else []) + (["saldo_vencido"] if overdue >= (client.overdue_threshold_cents if client.overdue_threshold_cents is not None else p.overdue_threshold_cents) else []) + (["manual"] if client.manual_hold else [])
     return {"id": client.id, "name": client.name, "email": client.email, "phone": client.phone,
+            "overdue_threshold_cents": client.overdue_threshold_cents, "effective_threshold_cents": client.overdue_threshold_cents if client.overdue_threshold_cents is not None else p.overdue_threshold_cents, "restriction_causes": causes,
             "payment_term": client.payment_term, "restricted": client.restricted,
             "pending_cents": sum(balance(i) for i in client.invoices), "overdue_cents": overdue,
             "delinquent": overdue > 0}
 
 def alert_dict(a: Alert) -> dict:
     return {"id": a.id, "client_id": a.client_id, "invoice_id": a.invoice_id,
-            "kind": a.kind, "severity": a.severity, "state": a.state, "created_date": a.created_date}
+            "kind": a.kind, "severity": a.severity, "state": a.state, "created_date": a.created_date, "description": a.description, "overdue_cents": a.overdue_cents, "threshold_cents": a.threshold_cents}
 
 def reminder_dict(r: Reminder) -> dict:
     return {"id": r.id, "client_id": r.client_id, "invoice_id": r.invoice_id,
@@ -84,15 +86,31 @@ def evaluate(db: Session, today: date) -> None:
             approaching.state = "resolved"
     for client in db.scalars(select(Client)).all():
         days = max_days(client, today)
-        if days > 0 and days >= p.block_days and not client.restricted:
+        overdue = sum(balance(i) for i in client.invoices if days_overdue(i, today) > p.grace_days)
+        threshold = client.overdue_threshold_cents if client.overdue_threshold_cents is not None else p.overdue_threshold_cents
+        causes = (["antiguedad"] if days >= p.block_days else []) + (["saldo_vencido"] if overdue >= threshold else [])
+        reason = ", ".join(causes)
+        alert = db.scalar(select(Alert).where(Alert.client_id == client.id, Alert.invoice_id.is_(None), Alert.kind == "high_overdue_balance"))
+        if overdue >= threshold:
+            if not alert:
+                alert = Alert(client_id=client.id, invoice_id=None, kind="high_overdue_balance", created_date=today, state="active", severity="high")
+                db.add(alert)
+            alert.state = "active"
+            alert.description = "Umbral de saldo vencido alcanzado"
+            alert.overdue_cents, alert.threshold_cents = overdue, threshold
+        elif alert:
+            alert.state = "resolved"
+        if causes and not client.restricted:
             client.restricted = True
-            db.add(RestrictionEvent(client_id=client.id, date=today, action="blocked", reason=f"Política: {days} días de atraso"))
-        elif client.restricted and days <= p.lift_days:
-            latest = db.scalar(select(RestrictionEvent).where(RestrictionEvent.client_id == client.id).order_by(RestrictionEvent.id.desc()).limit(1))
-            # Explicit manual holds remain in force until a person lifts them.
-            if not latest or latest.action != "manual_blocked":
-                client.restricted = False
-                db.add(RestrictionEvent(client_id=client.id, date=today, action="lifted", reason=f"Política: {days} días de atraso"))
+            db.add(RestrictionEvent(client_id=client.id, date=today, action="blocked", reason=f"Política: {reason}"))
+        elif causes and reason != (client.automatic_causes or ""):
+            db.add(RestrictionEvent(client_id=client.id, date=today, action="causes_changed", reason=f"Política: {reason}"))
+        elif client.restricted and not causes and not client.manual_hold and days <= p.lift_days:
+            client.restricted = False
+            db.add(RestrictionEvent(client_id=client.id, date=today, action="lifted", reason=f"Política: {days} días de atraso"))
+        elif client.restricted and not causes and client.automatic_causes:
+            db.add(RestrictionEvent(client_id=client.id, date=today, action="causes_changed", reason="Sin causas automáticas vigentes"))
+        client.automatic_causes = reason
     for promise in db.scalars(select(Promise).where(Promise.state == "active")).all():
         if promise.paid_cents >= promise.amount_cents:
             promise.state = "fulfilled"

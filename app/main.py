@@ -7,7 +7,7 @@ from typing import Optional
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select, text
+from sqlalchemy import select, text, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .database import Base, SessionLocal, engine, get_db
@@ -25,6 +25,34 @@ def evaluate_today():
 
 @asynccontextmanager
 async def lifespan(_app):
+    db_path = engine.url.database if engine.dialect.name == "sqlite" else None
+    if db_path and db_path != ":memory:" and Path(db_path).is_symlink():
+        raise RuntimeError("La base SQLite no puede ser un enlace simbólico; no se modifica el destino")
+    existing_file = bool(db_path and db_path != ":memory:" and Path(db_path).exists())
+    inspector = inspect(engine)
+    if existing_file:
+        if not inspector.has_table("demo_marker"):
+            raise RuntimeError("Base existente sin marcador de demostración; no se modifica automáticamente")
+        with engine.connect() as conn:
+            try:
+                marker = conn.execute(text("SELECT marker FROM demo_marker")).all()
+            except Exception as exc:
+                raise RuntimeError("Marcador de demostración inválido; no se modifica la base") from exc
+        if marker != [("CobraTo fictional demo v1",)]:
+            raise RuntimeError("Marcador de demostración inválido; no se modifica la base")
+    if inspector.get_table_names() and not inspector.has_table("clients"):
+        raise RuntimeError("Base no identificada o esquema incompleto; no se modifica automáticamente")
+    if inspector.has_table("clients"):
+        if not set(Base.metadata.tables).issubset(set(inspector.get_table_names())):
+            raise RuntimeError("Esquema incompleto; no se modifica automáticamente")
+        required = {"clients": {"manual_hold", "overdue_threshold_cents", "automatic_causes"}, "policy": {"overdue_threshold_cents"}, "alerts": {"description", "overdue_cents", "threshold_cents"}}
+        for table, columns in required.items():
+            if not inspector.has_table(table) or not columns.issubset({col["name"] for col in inspector.get_columns(table)}):
+                raise RuntimeError("Esquema anterior: conserve su base y restaure únicamente una demo marcada con python -m app.seed --reset; no se migran bases externas automáticamente")
+    if db_path and db_path != ":memory:" and not existing_file:
+        with engine.begin() as conn:
+            conn.execute(text("CREATE TABLE demo_marker (marker TEXT NOT NULL)"))
+            conn.execute(text("INSERT INTO demo_marker (marker) VALUES ('CobraTo fictional demo v1')"))
     Base.metadata.create_all(engine)
     evaluate_today()
     async def refresh_on_day_change():
@@ -52,6 +80,7 @@ class ClientInput(BaseModel):
     email: str = Field(default="", max_length=160)
     phone: str = Field(default="", max_length=50)
     payment_term: int = 30
+    overdue_threshold_cents: Optional[int] = Field(default=None, gt=0, le=100000000000)
     @field_validator("name")
     @classmethod
     def name_not_blank(cls, value):
@@ -102,6 +131,7 @@ class PolicyInput(BaseModel):
     block_days: int = Field(ge=1, le=3650)
     lift_days: int = Field(ge=0, le=3650)
     preventive_days: int = Field(ge=0, le=365)
+    overdue_threshold_cents: int = Field(default=1000000, gt=0, le=100000000000)
 
 class ReasonInput(BaseModel):
     reason: str = Field(min_length=1, max_length=1000)
@@ -158,6 +188,7 @@ def create_client(data: ClientInput, db: Session = Depends(get_db)):
 def update_client(client_id: int, data: ClientInput, db: Session = Depends(get_db)):
     client = get_or_404(db, Client, client_id)
     for key, value in data.model_dump().items(): setattr(client, key, value)
+    s.evaluate(db, date.today())
     result = s.client_dict(client, s.policy(db), date.today())
     save(db)
     return result
@@ -297,8 +328,9 @@ def evaluate(db: Session = Depends(get_db)):
 def restrict(client_id: int, data: ReasonInput, db: Session = Depends(get_db)):
     c = get_or_404(db, Client, client_id)
     latest = db.scalar(select(RestrictionEvent).where(RestrictionEvent.client_id == c.id).order_by(RestrictionEvent.id.desc()).limit(1))
-    if not c.restricted or not latest or latest.action != "manual_blocked":
+    if not c.manual_hold:
         c.restricted = True
+        c.manual_hold = True
         db.add(RestrictionEvent(client_id=c.id, date=date.today(), action="manual_blocked", reason=data.reason))
     save(db)
     return {"restricted": c.restricted}
@@ -306,9 +338,12 @@ def restrict(client_id: int, data: ReasonInput, db: Session = Depends(get_db)):
 @app.post("/api/clients/{client_id}/lift")
 def lift(client_id: int, data: ReasonInput, db: Session = Depends(get_db)):
     c = get_or_404(db, Client, client_id)
-    if s.max_days(c, date.today()) > s.policy(db).lift_days: raise HTTPException(409, "La política no permite levantar la restricción")
+    p = s.policy(db)
+    summary = s.client_dict(c, p, date.today())
+    if s.max_days(c, date.today()) > p.lift_days or summary["overdue_cents"] >= summary["effective_threshold_cents"]: raise HTTPException(409, "La política no permite levantar la restricción")
     if c.restricted:
         c.restricted = False
+        c.manual_hold = False
         db.add(RestrictionEvent(client_id=c.id, date=date.today(), action="lifted", reason=data.reason))
     save(db)
     return {"restricted": c.restricted}

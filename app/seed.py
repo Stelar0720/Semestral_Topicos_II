@@ -18,6 +18,8 @@ def seed(reset=False):
     exists = DEMO.exists()
     with sqlite3.connect(DEMO) as conn:
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if exists and not tables:
+            raise RuntimeError("Base existente sin marcador de demostración; no se modificó")
         if tables:
             if "demo_marker" not in tables:
                 raise RuntimeError("Base no identificada como demo; no se modificó")
@@ -39,7 +41,8 @@ def seed(reset=False):
                    Client(name="Nube Azul (demo)", email="nube@example.invalid", phone="000-1002", payment_term=15),
                    Client(name="Bosque Digital (demo)", email="bosque@example.invalid", phone="000-1003", payment_term=60),
                    Client(name="Sol del Valle (demo)", email="sol@example.invalid", phone="000-1004", payment_term=0),
-                   Client(name="Río Claro (demo)", email="rio@example.invalid", phone="000-1005", payment_term=45)]
+                   Client(name="Río Claro (demo)", email="rio@example.invalid", phone="000-1005", payment_term=45),
+                   Client(name="Horizonte Ficticio (demo)", email="horizonte@example.invalid", phone="000-1006", payment_term=30)]
         db.add_all(clients); db.flush()
         def invoice(client, number, due_offset, amount):
             due = today + timedelta(days=due_offset)
@@ -51,6 +54,8 @@ def seed(reset=False):
         paid = invoice(clients[3], "DEMO-004", -3, 90000)
         partial = invoice(clients[4], "DEMO-005", -12, 160000)
         invoice(clients[0], "DEMO-006", 18, 75000)
+        invoice(clients[5], "DEMO-007", -15, 1100000)
+        invoice(clients[5], "DEMO-008", 10, 100000)
         db.add_all([Payment(invoice_id=paid.id, amount_cents=90000, date=paid.issue_date, reference="DEMO-PAGO-001"),
                     Payment(invoice_id=partial.id, amount_cents=40000, date=today-timedelta(days=3), reference="DEMO-PAGO-002"),
                     Promise(client_id=clients[1].id, invoice_id=overdue.id, created_date=today, due_date=today+timedelta(days=5), amount_cents=100000, paid_cents=0, state="active"),

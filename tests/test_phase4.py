@@ -149,7 +149,7 @@ assert.doesNotMatch(controls.invoice.innerHTML, /value="20"/);
 
 def test_default_business_policies_and_lift_after_overdue_debt_cleared(client):
     policy = client.get('/api/policy').json()
-    assert policy == {'grace_days': 0, 'critical_days': 60, 'block_days': 30, 'lift_days': 29, 'preventive_days': 7}
+    assert policy == {'grace_days': 0, 'critical_days': 60, 'block_days': 30, 'lift_days': 29, 'preventive_days': 7, 'overdue_threshold_cents': 1000000}
     customer = create_customer(client, 'Bosque ficticio')
     overdue = client.post('/api/invoices', json={
         'client_id': customer['id'], 'number': 'BOSQUE-MORA',

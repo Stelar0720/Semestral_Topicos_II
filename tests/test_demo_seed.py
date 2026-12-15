@@ -32,7 +32,7 @@ def test_bosque_digital_demo_end_to_end_in_isolated_database(monkeypatch, tmp_pa
             assert invoice['balance_cents'] == 380000
             assert any(a['invoice_id'] == invoice['id'] and a['state'] == 'active' for a in client.get('/api/alerts').json())
             before = client.get('/api/dashboard').json()
-            assert before['total_pending_cents'] == 950000
+            assert before['total_pending_cents'] == 2150000
             promise = client.post('/api/promises', json={
                 'client_id': customer['id'], 'invoice_id': invoice['id'],
                 'due_date': (date.today() + timedelta(days=3)).isoformat(), 'amount_cents': 10000,
@@ -43,13 +43,13 @@ def test_bosque_digital_demo_end_to_end_in_isolated_database(monkeypatch, tmp_pa
                     'amount_cents': amount, 'date': date.today().isoformat(), 'reference': ref,
                 })
             assert payment(10000, 'QA-PARCIAL').status_code == 201
-            assert client.get('/api/dashboard').json()['total_pending_cents'] == 940000
+            assert client.get('/api/dashboard').json()['total_pending_cents'] == 2140000
             assert next(p for p in client.get('/api/promises').json() if p['id'] == promise.json()['id'])['state'] == 'fulfilled'
             assert payment(370000, 'QA-COMPLETO').status_code == 201
             final = client.get(f"/api/clients/{customer['id']}").json()
             assert final['pending_cents'] == 0 and final['restricted'] is False
             assert any(e['action'] == 'lifted' for e in final['restriction_history'])
-            assert client.get('/api/dashboard').json()['total_pending_cents'] == 570000
+            assert client.get('/api/dashboard').json()['total_pending_cents'] == 1770000
     finally:
         app.dependency_overrides.clear()
         engine.dispose()

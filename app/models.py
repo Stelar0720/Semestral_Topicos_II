@@ -1,5 +1,5 @@
 from datetime import date
-from sqlalchemy import Boolean, CheckConstraint, Date, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, Date, ForeignKey, Index, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from .database import Base
 
@@ -11,6 +11,9 @@ class Client(Base):
     phone: Mapped[str] = mapped_column(String(50), default="")
     payment_term: Mapped[int] = mapped_column(Integer, default=30)
     restricted: Mapped[bool] = mapped_column(Boolean, default=False)
+    manual_hold: Mapped[bool] = mapped_column(Boolean, default=False)
+    overdue_threshold_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    automatic_causes: Mapped[str] = mapped_column(String(100), default="")
     invoices: Mapped[list["Invoice"]] = relationship(back_populates="client")
     __table_args__ = (CheckConstraint("payment_term IN (0,15,30,45,60)"),)
 
@@ -68,12 +71,15 @@ class Alert(Base):
     __tablename__ = "alerts"
     id: Mapped[int] = mapped_column(primary_key=True)
     client_id: Mapped[int] = mapped_column(ForeignKey("clients.id"))
-    invoice_id: Mapped[int] = mapped_column(ForeignKey("invoices.id"))
+    invoice_id: Mapped[int | None] = mapped_column(ForeignKey("invoices.id"), nullable=True)
     kind: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str] = mapped_column(Text, default="")
+    overdue_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    threshold_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
     severity: Mapped[str] = mapped_column(String(20))
     state: Mapped[str] = mapped_column(String(20), default="active")
     created_date: Mapped[date] = mapped_column(Date, default=date.today)
-    __table_args__ = (UniqueConstraint("invoice_id", "kind"),)
+    __table_args__ = (UniqueConstraint("invoice_id", "kind"), Index("uq_client_alert_kind", "client_id", "kind", unique=True, sqlite_where=text("invoice_id IS NULL")),)
 
 class RestrictionEvent(Base):
     __tablename__ = "restriction_events"
@@ -91,3 +97,4 @@ class Policy(Base):
     block_days: Mapped[int] = mapped_column(Integer, default=30)
     lift_days: Mapped[int] = mapped_column(Integer, default=29)
     preventive_days: Mapped[int] = mapped_column(Integer, default=7)
+    overdue_threshold_cents: Mapped[int] = mapped_column(Integer, default=1000000)
