@@ -52,3 +52,5 @@ Pendientes: validación visual y de reglas por Jack, auditoría final, ejecució
 
 ## Fase 4.1 — COB-018
 Issue [#22](https://github.com/Stelar0720/Semestral_Topicos_II/issues/22), creado durante el desarrollo de esta fase y agregado al Project. PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) permanece abierto en borrador hacia main; no hay aprobación humana ni fusión. Consulta del 14-12-2026: Tests completado correctamente en develop, commit 0de8917, [ejecución 49375651735](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49375651735); no representa todavía los cambios de COB-018.
+
+Actualización posterior: commits `ec2d80f` y `53dd68c` publicados en feature y `develop`; issue #22 en In Review, abierto; PR #17 actualizado y en borrador. [CI 49438880769](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438880769) y [CI 49438874931](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438874931) pasaron para `53dd68c`; no representan commits posteriores.

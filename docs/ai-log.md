@@ -87,3 +87,5 @@
 - Validación: instalación limpia fijada, pip check y 57 aprobadas, 1 omitida y 1 advertencia antes de la última corrección; navegador verificó Horizonte y pago parcial. Resultados posteriores deben leerse por separado.
 - Limitaciones: prueba de enlaces simbólicos omitida por privilegios de Windows; aceptación humana pendiente.
 - Decisión humana: fase 4.1 autorizada por Jack; no se atribuye aceptación final. Próximo paso: validación final y revisión del PR.
+
+Resultado final QA: 59 aprobadas, una omitida, una advertencia, 9.10 s, salida 0. Reviewer inspeccionó independientemente la guardia final. `ec2d80f` y `53dd68c` publicados e integrados en develop; [Actions 49438880769](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438880769) pasó en `53dd68c`. Issue #22 quedó en revisión, PR #17 sigue borrador.
