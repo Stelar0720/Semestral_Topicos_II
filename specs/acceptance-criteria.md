@@ -1,5 +1,8 @@
 # Aceptación y pruebas
 
+## COB-018 — cambio de fase 4.1
+Verificar tabla de nueve combinaciones del requerimiento aprobado: comparación inclusiva al centavo, antigüedad o monto, exclusión de vigente/pagado y aislamiento entre clientes. Probar excepciones individuales, eliminación, cambios de política, pagos que suprimen una o ambas causas, retención manual, alertas idempotentes/resueltas/reactivadas, persistencia e inicialización segura. Registrar ejecución real en evidencia de fase 4.1; los 38 resultados de fase 4 no prueban este cambio.
+
 **Fase 4, 2026-12-14:** QA ejecutó 38 pruebas aprobadas (una advertencia) y se verificó el recorrido visual de Bosque en copia aislada. El detalle, las limitaciones y la ejecución limpia están en `../docs/phase4/VALIDACION.md`. La aceptación de Jack sigue pendiente; los resultados históricos de fase 3 se conservan más abajo y en `../docs/audit/TEST_RESULTS.txt`.
 
 QA reportó **23 pruebas automatizadas satisfactorias** para la implementación actual. La suite usa pytest, API de prueba y SQLite aislado; consultar `tests/` y el registro de ejecución para comandos y evidencia. Esta cifra no implica cobertura total ni aceptación académica por Jack. No se ha realizado revisión visual en navegador ni recorrido de presentación validado.

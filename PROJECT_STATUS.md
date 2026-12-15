@@ -1,6 +1,18 @@
 # CobraTo — documento maestro de seguimiento
 
-## Estado vigente — fase 4, 2026-12-14 14:34 (Panamá)
+## Estado vigente — fase 4.1, 2026-12-14 20:30 (Panamá)
+
+Jack autorizó COB-018: bloqueo automático independiente por antigüedad o saldo vencido acumulado. El umbral general inicial es USD 10,000 y puede sobrescribirse por cliente; los cálculos usan centavos. Las causas y la restricción manual se conservan, y las alertas agregadas pertenecen al cliente. Implementación `ec2d80f` en `feature/COB-018-saldo-vencido`; issue [#22](https://github.com/Stelar0720/Semestral_Topicos_II/issues/22). Consultar Git para el estado y commits posteriores; esta instantánea se escribió antes de integración y publicación de la fase 4.1.
+
+QA independiente: Python 3.14.3, `python -m pytest -q -p no:cacheprovider --basetemp <temporal>`, 59 aprobadas, 0 fallidas, 1 omitida, 1 advertencia, 9.10 s, salida 0. La omisión corresponde a enlaces simbólicos sin privilegios en Windows; la advertencia es Starlette/httpx. Antes de la corrección final de semilla se probó en venv limpio la instalación fijada, pip check, arranque, persistencia y restauración: 57 aprobadas, 1 omitida. QA además comprobó que una base antigua marcada no se cambia automáticamente y que el reset explícito la restaura; una base existente sin marca, aun vacía, se rechaza sin modificar.
+
+Validación visual aislada: Horizonte ficticio inició con saldo USD 12,000, vencido USD 11,000, umbral USD 10,000 y restricción por saldo; un pago de USD 2,000 dejó USD 9,000 vencidos y crédito disponible. Dashboard inicial USD 21,500 total y USD 18,500 vencido. El escenario Bosque permanece; aceptación de Jack aún pendiente. El reset destruye los datos previos de la demo marcada: respaldar antes. No hay migración automática de esquema.
+
+Architect revisó diseño y especificaciones; Developer implementó y corrigió guardia; QA ejecutó pruebas y detectó el archivo vacío sin marca; Reviewer revisó independientemente; principal coordinó, validó entorno limpio y navegador. Modelos heredados GPT-6 según entorno. Ver `docs/ai-log.md`, `docs/change-control/COB-018.md` y `tests/test_threshold41.py`. La validación visual del director y la integración a main siguen pendientes; PR #17 sigue borrador. La última CI consultada antes de esta fase fue exitosa para `0de8917`; no atribuir ese resultado al cambio nuevo.
+
+Pendientes históricos P-001/P-002 corregidos en fase 4; P-003/004/005/007/009/010/011 siguen parciales por integración, aceptación, diagrama original, trazabilidad y entrega; P-006 requiere nuevo candidato; P-008 verificado con la limitación de migración; P-012 advertencia no bloqueante. Detalle histórico íntegro más abajo. Jack debe aceptar políticas y demo, proporcionar el diagrama original si está disponible y autorizar expresamente la integración de PR #17.
+
+## Instantánea histórica — fase 4, 2026-12-14 14:34 (Panamá)
 
 Jack autorizó las correcciones de fase 4 y las políticas iniciales: crédito 0/15/30/45/60 días, tolerancia 0, preventiva 7, bloqueo desde 30 y criticidad desde 60 días. La política inicial nueva levanta la restricción automática al bajar a 29 días; el umbral es configurable, y las restricciones manuales requieren acción explícita. Las bases existentes conservan su configuración: ajustar desde Configuración o restaurar conscientemente solo la demo marcada. Se excluyen Odoo, LLM/chatbots de producto y servicios externos. La atribución detallada elegida es una sola promesa elegible por pago, específica antes que general, sin repartir excedentes; queda a disposición de Jack para revisión.
 

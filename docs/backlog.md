@@ -4,6 +4,12 @@
 
 Estado de fase 2.5: Jack autorizó el prototipo y su gestión en GitHub. Los issues COB-001 a COB-013 fueron creados retrospectivamente después de los commits; COB-014 permanece excluido. Los números y estados actuales se relacionan en [evidencia GitHub](github-evidence.md). COB-002 a COB-013 requieren validación visual y aceptación final. P0: COB-002 a COB-007, COB-009 (alertas), COB-010 y COB-012; P1: COB-008, recordatorios de COB-009, COB-011 y COB-013; P2: exportaciones y mejoras secundarias no incluidas. Las menciones históricas de «issue propuesto» en las historias reflejan la planificación previa a GitHub.
 
+## COB-018 — Restricción por saldo vencido
+
+- Historia: Como gestor, quiero restringir el crédito al alcanzar un umbral de saldo vencido, para controlar el riesgo de cartera.
+- Aceptación: regla independiente por antigüedad o saldo; umbral general y particular; alerta sin duplicación; levantamiento solo cuando corresponda; importes en centavos; preservación de bloqueo manual.
+- Prioridad: P0; dependencias: COB-003, COB-005, COB-009 y COB-010; responsable: Developer Agent; issue real [#22](https://github.com/Stelar0720/Semestral_Topicos_II/issues/22); revisión y aceptación pendientes.
+
 ## COB-001 — Descubrimiento y aprobación
 
 - Historia: Como director/usuario de cobros, quiero revisar hallazgos y aprobar alcance y políticas para gestionar y demostrar cartera.

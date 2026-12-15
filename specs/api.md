@@ -1,5 +1,8 @@
 # API implementada
 
+## Cambio COB-018
+`GET/PUT /api/policy` incluye `overdue_threshold_cents` entero positivo. `POST/PUT /api/clients` acepta `overdue_threshold_cents` positivo o `null` para heredar; las respuestas incluyen `effective_threshold_cents`, `overdue_cents` y `restriction_causes`. `GET /api/alerts` expone descripción, saldo, umbral y `invoice_id: null` para alertas de cliente. Cambios de política y cliente desencadenan reevaluación; un levantamiento incompatible devuelve 409. No enviar importes financieros como flotantes.
+
 Rutas en `app/main.py`; JSON con fechas ISO y montos en centavos. El detalle interactivo está disponible localmente en `/docs` cuando se ejecuta FastAPI.
 
 | Método y ruta | Operación |

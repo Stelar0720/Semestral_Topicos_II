@@ -38,3 +38,6 @@ El 13 de diciembre de 2026 se ejecutó el recorrido de cartera, alerta, promesa,
 | Demostración funcional | Parcial | Flujo visual y HTTP en copia aislada; aceptación personal de Jack pendiente |
 
 Completo significa evidencia disponible para ese elemento, no aprobación total del proyecto.
+
+## Fase 4.1 — Horizonte ficticio
+Con la demo restaurada, Horizonte presenta saldo total USD 12,000 y vencido USD 11,000, con 15 días de atraso; el umbral general es USD 10,000. Su restricción y alerta se originan por saldo vencido. Registrar USD 2,000 en DEMO-007 deja USD 9,000 vencidos y levanta esta restricción si no hay otra causa. No usar datos reales.

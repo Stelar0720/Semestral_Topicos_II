@@ -1,5 +1,10 @@
 # Reglas de negocio implementadas
 
+## Cambio COB-018
+- Se restringe por antigüedad **o** cuando el saldo vencido acumulado, calculado con la misma tolerancia y residuales del dashboard, alcanza el umbral efectivo. General inicial: 1.000.000 centavos; un umbral individual positivo opcional lo sustituye.
+- Una alerta de cliente registra saldo, umbral, fecha y estado; se resuelve al bajar del umbral y se reactiva sin duplicar. La factura es opcional solo para alerta de cliente.
+- Levantamiento automático exige que desaparezcan ambas causas y se cumpla `lift_days`; la restricción manual requiere intervención explícita y no puede levantarse mientras subsista una causa automática. Los motivos cambian con historial sin eventos repetidos innecesarios.
+
 El código de `app/services.py` y `app/main.py` es la referencia de esta versión. Jack autorizó en fase 4 las políticas iniciales para la demostración; su aceptación visual y cualquier decisión adicional siguen pendientes. No son una política empresarial de producción.
 
 - La fecha de vencimiento se calcula al crear factura: emisión más 0, 15, 30, 45 o 60 días calendario, según la condición del cliente. Cambios posteriores del cliente no modifican el vencimiento almacenado.

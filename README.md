@@ -17,6 +17,8 @@ Abrir http://127.0.0.1:8000. En macOS/Linux utilizar `.venv/bin/python` en lugar
 
 ## Restaurar la demostración
 
+**Compatibilidad de fase 4.1:** `create_all` no modifica esquemas existentes. Si el servidor informa que la base tiene un esquema anterior, deténgalo y haga una copia de seguridad antes de actuar. Solo si `demo.db` es una demo ficticia marcada y acepta perder sus cambios, ejecute el comando de restauración indicado abajo; nunca aplique la restauración a información necesaria. Para bases no marcadas, no hay migración automática: conserve los datos y defina un procedimiento de migración con aprobación de Jack.
+
 Detener primero el servidor y ejecutar:
 
 ```powershell
@@ -34,6 +36,8 @@ Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rech
 La suite usa una base temporal aislada. El workflow de la fase 4 usa dependencias fijadas; GitHub Actions ejecutó 38 pruebas correctamente en `develop` para `ee11dec`. La especificación OpenAPI local está en http://127.0.0.1:8000/docs. [Recorrido y matriz académica](docs/demo-script.md); [validación fase 4](docs/phase4/VALIDACION.md); [aceptación de Jack](docs/human-acceptance.md); [evidencia GitHub](docs/github-evidence.md).
 
 ## Alcance y precauciones
+
+La política COB-018 restringe automáticamente por antigüedad o por saldo vencido acumulado: umbral general inicial $10.000, configurable, con excepción individual opcional. El detalle del cliente muestra saldo, umbral efectivo y motivos. Horizonte Ficticio es el escenario propuesto para demostrar bloqueo exclusivamente por monto. Las notificaciones son simuladas.
 
 Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponerlo en red. No usar para operaciones reales ni información sensible. El bloqueo inicial es a los 30 días y el levantamiento automático hasta 29; bases existentes conservan su configuración y deben ajustarse desde Configuración o restaurarse conscientemente. Las restricciones manuales requieren levantamiento explícito y cumplen la política. Las notificaciones solo se simulan. El dashboard público solo acepta la fecha actual, no reconstruye saldos históricos. La base usa creación inicial de tablas con SQLAlchemy, sin migraciones Alembic: cambios futuros de esquema requieren una estrategia de migración. La validación visual en navegador queda pendiente de confirmación.
 

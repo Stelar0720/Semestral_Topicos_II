@@ -1,5 +1,8 @@
 # Modelo de datos implementado
 
+## Extensión COB-018
+`Client.overdue_threshold_cents` es una excepción positiva opcional; `Policy.overdue_threshold_cents` representa el umbral general. Cliente guarda estado manual y causas automáticas; `Alert.invoice_id` admite nulo para alertas agregadas, con descripción, saldo y umbral en centavos. La unicidad por cliente/tipo para alertas sin factura requiere índice parcial: SQLite trata NULL como distinto en restricciones únicas normales. `create_all` no actualiza esquemas; ver README para procedimiento seguro.
+
 `app/models.py` define estas tablas SQLite mediante SQLAlchemy. Todos los datos para la demostración deben ser ficticios.
 
 | Tabla | Campos y relaciones principales |

@@ -64,3 +64,9 @@ git commit --only -m "docs(human): registrar validación de CobraTo" -- docs/hum
 ```
 
 Comprueba el commit y sus datos con `git log -1 --format=fuller`. El commit solo documenta lo que escribiste; no fusiona el PR ni publica cambios. Decide cuándo publicar la rama según el flujo acordado. Si aún no quieres aceptar o publicar, deja el formulario sin completar o sin commit.
+
+## Verificación adicional fase 4.1 — pendiente de Jack
+- [ ] Revisar umbral general y particular, y herencia al eliminar el particular.
+- [ ] Verificar causas de restricción, alerta y levantamiento con Horizonte.
+- [ ] Comprobar conservación de restricciones manuales y políticas autorizadas.
+Observaciones: ____________________ Fecha: __________ Resultado: __________

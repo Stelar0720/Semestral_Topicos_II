@@ -78,3 +78,12 @@
 - Errores o limitaciones: no se realizaron pruebas funcionales; el cambio se limita a nombres y documentación.
 - Decisión humana: CobraTo es el nombre oficial del proyecto y de su carpeta.
 - Próximo paso: esperar aprobación antes de desarrollar la aplicación.
+
+## 2026-12-14 — fase 4.1, COB-018
+- Participantes reales: Jack García (instrucciones y autorización), agente principal, Architect Agent, Developer Agent, QA Agent y Reviewer Agent; modelo GPT-6 heredado según entorno.
+- Objetivo e instrucción: control de restricción por saldo vencido y antigüedad, políticas y datos ficticios; conservar restricciones manuales y evidencia.
+- Archivos: app/, tests/, specs/, README, CHANGELOG y documentación de trazabilidad.
+- Resultado: implementación y revisión independiente; QA detectó que seed aceptaba un archivo vacío sin marca y Developer corrigió la guardia; pruebas finales registradas en PROJECT_STATUS.
+- Validación: instalación limpia fijada, pip check y 57 aprobadas, 1 omitida y 1 advertencia antes de la última corrección; navegador verificó Horizonte y pago parcial. Resultados posteriores deben leerse por separado.
+- Limitaciones: prueba de enlaces simbólicos omitida por privilegios de Windows; aceptación humana pendiente.
+- Decisión humana: fase 4.1 autorizada por Jack; no se atribuye aceptación final. Próximo paso: validación final y revisión del PR.
