@@ -1,5 +1,25 @@
 # CobraTo — documento maestro de seguimiento
 
+**Estado de GitHub verificado:** `develop` y el PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) apuntaban a `4b39633` en la consulta del 15 de diciembre; PR abierto en borrador, sin fusión. [GitHub Actions 49699562731](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699562731) terminó correctamente para ese commit. El rediseño azul, sus pruebas, las guías de interfaz, la propuesta y las entradas recientes de `docs/ai-log.md` siguen siendo cambios locales sin commit; no están incluidos en ese resultado de CI. La aceptación humana y la validación móvil permanecen pendientes. Esta actualización del estado documenta esos cambios sin publicarlos como implementación.
+
+## Recarga de identidad visual — 2026-12-15
+
+Tras el reporte del usuario, se observó en Brave la interfaz verde anterior y se recargó sin caché; el resumen mostró la barra y los indicadores azules. Se versionaron las rutas CSS y JS en `app/static/index.html` para facilitar su actualización. El servidor devolvió el HTML versionado y CSS con HTTP 200; `git diff --check` pasó. La comprobación visual cubrió el resumen en escritorio, no todos los módulos ni móvil. Cambios locales pendientes de commit y aceptación.
+
+## Rediseño visual azul — 2026-12-15
+
+El usuario aprobó aplicar la propuesta azul en CobraTo. Se actualizó el sistema visual compartido de los ocho módulos, navegación activa y móvil, foco, diálogos y agrupación de políticas; se retiró la afirmación de información en vivo. Errores de guardado se muestran dentro del diálogo. Se conservaron las operaciones y reglas existentes. Código, propuesta y registro de IA locales pendientes de commit; sin publicación ni aceptación final. La maqueta anterior sigue siendo referencia, no evidencia de prueba visual. La propuesta de mensajes de filtros sin resultados y una auditoría completa de accesibilidad siguen pendientes.
+
+Validación local final: `node --check app/static/app.js`, `git diff --check` y pytest: 79 aprobadas, 1 omitida, 1 advertencia Starlette/httpx, 11,76 s. Dos pruebas inicialmente fallaron por simuladores acoplados al arranque previo; se ajustaron y pasaron. El navegador integrado no estuvo disponible; no se verificaron visualmente ni en móvil las pantallas rediseñadas.
+
+## Propuesta visual azul — 2026-12-15
+
+Por solicitud del usuario se revisó el código de la interfaz y se prepararon `docs/propuesta-diseno-azul.md` y una maqueta estática `docs/propuesta-diseno-azul.html`, con base `#0f2c5a`. Se cubren los ocho módulos, flujos, accesibilidad y fases sugeridas. El HTML se analizó con Python y `git diff --check` no reportó errores; no se probó en navegador ni se verificó accesibilidad. Son cambios locales pendientes de commit, sin cambios funcionales ni publicación o aceptación de la propuesta. Se conserva pendiente la aceptación del producto.
+
+## Prueba de UI Skills — 2026-12-15
+
+Se incorporaron las seis guías locales de `ui-skills` 0.2.4 y su licencia MIT en `skills/ui-skills/`, a solicitud del usuario para probarlas en CobraTo. Son instrucciones para futuras tareas de interfaz, sin cambios funcionales. Cambios locales pendientes de commit; no se verificó publicación ni CI para esta incorporación. La aceptación humana del producto sigue pendiente.
+
 ## Estado vigente — fase 4.4.1, 2026-12-15
 
 **GitHub:** commits `002f89d`, `517f2d7` y `4e27c8f` publicados en la rama de corrección e integrados por avance rápido en `develop`. [Actions 49699408967](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699408967) pasó en develop y [49699409251](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699409251) en la rama de corrección para `4e27c8f`; no representan commits documentales posteriores. Issue #25 en In Review; PR #17 actualizado y en borrador. El candidato `../CobraTo_Release_Candidate_v4.zip` no es entrega final y conserva pendiente la exportación de capturas y revalidación de Jack.
