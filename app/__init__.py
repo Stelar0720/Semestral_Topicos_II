@@ -1,0 +1,1 @@
+"""CobraTo local application."""

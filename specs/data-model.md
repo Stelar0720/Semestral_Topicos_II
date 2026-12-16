@@ -1,14 +1,24 @@
-# Modelo de datos propuesto — no implementado
+# Modelo de datos implementado
 
-| Entidad | Campos principales | Relaciones y restricciones propuestas |
-|---|---|---|
-| Cliente | id, nombre ficticio, contacto ficticio, condición de días, estado | 1:N facturas, promesas y restricciones |
-| Factura | id, cliente_id, número único, emisión, vencimiento, total_centavos, estado | 1:N pagos y alertas; total positivo; vencimiento congelado |
-| Pago | id, factura_id, fecha, importe_centavos, referencia ficticia única | N:1 factura; > 0 y ≤ saldo en transacción |
-| Promesa | id, factura_id, fecha_creación, vencimiento, importe_centavos, estado | N:1 factura; fechas válidas; seguimiento de pagos atribuibles pendiente de diseño |
-| Alerta | id, cliente_id, factura_id opcional, tipo, severidad, estado, fecha | duplicación de activas impedida incluso con factura nula |
-| Recordatorio | id, cliente_id, factura_id opcional, fecha, estado, contenido simulado | referencia a cliente/factura; sin envío real |
-| Política | id, días preventivos, días críticos, umbral y parámetros de crédito | configuración validada y versionable |
-| Restricción | id, cliente_id, motivo, estado, fechas, responsable | historial de aplicación y levantamiento |
+## Extensión COB-018
+`Client.overdue_threshold_cents` es una excepción positiva opcional; `Policy.overdue_threshold_cents` representa el umbral general. Cliente guarda estado manual y causas automáticas; `Alert.invoice_id` admite nulo para alertas agregadas, con descripción, saldo y umbral en centavos. La unicidad por cliente/tipo para alertas sin factura requiere índice parcial: SQLite trata NULL como distinto en restricciones únicas normales. `create_all` no actualiza esquemas; ver README para procedimiento seguro.
 
-Saldo y antigüedad son resultados derivados de pagos y fecha de corte; no mantener duplicados inconsistentes. Una moneda/empresa es una simplificación propuesta, no decisión aprobada. Facturas/pagos de la referencia viven en contabilidad Odoo; no se copian sus tablas.
+`app/models.py` define estas tablas SQLite mediante SQLAlchemy. Todos los datos para la demostración deben ser ficticios.
+
+| Tabla | Campos y relaciones principales |
+|---|---|
+| clients | nombre, correo, teléfono, condición de pago, indicador restricted; 1:N invoices |
+| invoices | cliente, número único, emisión, vencimiento y total en centavos; 1:N payments |
+| payments | factura, importe positivo, fecha, referencia única |
+| promises | cliente, factura opcional, creación, vencimiento, monto, monto pagado atribuido y estado |
+| reminders / reminder_events | cliente, factura opcional, fecha, nota y estado; historial de simulación |
+| alerts | cliente, factura opcional, tipo, severidad, estado y fecha; unicidad por factura/tipo o por cliente/tipo para alertas agregadas |
+| restriction_events | cliente, fecha, acción y motivo; historial de restricciones |
+| policy | tolerancia, umbrales crítico, bloqueo y levantamiento, días preventivos |
+
+El vencimiento de la factura queda almacenado, pero no se conserva un campo independiente con la condición aplicada. Saldo y antigüedad se derivan. Los estados e indicadores se calculan según el código; `create_all` no actualiza bases previas. La moneda es USD; el esquema de migración futuro está pendiente.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3: Product representa catálogo, estado y precios en centavos; InvoiceLine conserva referencia, descripción, cantidad, precio y total históricos. Invoice conserva subtotal, impuesto y total para facturas detalladas; facturas manuales existentes permanecen válidas.

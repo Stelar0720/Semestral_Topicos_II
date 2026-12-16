@@ -1,23 +1,33 @@
-# API propuesta — sin implementar
+# API implementada
 
-Prefijo sugerido `/api`. JSON; montos en centavos enteros y fechas ISO 8601. Las reglas se ejecutan en servicios, no en el cliente o LLM. Contrato y manejo de autenticación pendientes de aprobación.
+## Cambio COB-018
+`GET/PUT /api/policy` incluye `overdue_threshold_cents` entero positivo. `POST/PUT /api/clients` acepta `overdue_threshold_cents` positivo o `null` para heredar; las respuestas incluyen `effective_threshold_cents`, `overdue_cents` y `restriction_causes`. `GET /api/alerts` expone descripción, saldo, umbral y `invoice_id: null` para alertas de cliente. Cambios de política y cliente desencadenan reevaluación; un levantamiento incompatible devuelve 409. No enviar importes financieros como flotantes.
 
-| Método y ruta | Propósito | Validaciones o resultado |
-|---|---|---|
-| GET /dashboard | indicadores y bandas | misma fecha de corte que cartera |
-| GET/POST /clients | listar/crear clientes ficticios | condición 0/15/30/45/60 |
-| GET /clients/{id} | detalle y cartera | 404 si no existe |
-| GET/POST /invoices | listar/crear facturas | cliente, total y fechas válidos |
-| GET /invoices/{id} | detalle y saldo calculado | 404 si no existe |
-| POST /invoices/{id}/payments | registrar pago | >0, ≤ saldo, referencia única; transacción |
-| GET/POST /promises | listar/crear promesas | factura, fechas y monto válidos |
-| POST /promises/{id}/cancel | cancelar | transición permitida |
-| GET /alerts | listar alertas | filtros por estado y tipo |
-| POST /alerts/{id}/resolve | atender/resolver | transición válida |
-| GET/POST /reminders | listar/crear recordatorio simulado | nunca envío externo |
-| GET/PUT /policy | consultar/actualizar políticas | rangos validados |
-| POST /clients/{id}/restrictions | aplicar restricción | acción humana y motivo |
-| POST /restrictions/{id}/lift | levantar restricción | acción humana y motivo |
-| POST /automation/evaluate | evaluación reproducible local | idempotente; fecha controlada |
+Rutas en `app/main.py`; JSON con fechas ISO y montos en centavos. El detalle interactivo está disponible localmente en `/docs` cuando se ejecuta FastAPI.
 
-Errores: 404 para recurso inexistente, 422 para entradas inválidas, 409 para conflicto de saldo, duplicado o transición. El detalle de payloads, seguridad, paginación y concurrencia se cerrará en diseño; no son endpoints disponibles actualmente.
+| Método y ruta | Operación |
+|---|---|
+| GET /api/dashboard | indicadores actuales; `as_of`, si se envía, debe ser la fecha local actual; otra fecha devuelve 422 |
+| GET, POST /api/clients | listar y crear clientes |
+| GET, PUT /api/clients/{client_id} | detalle con facturas, pagos e historial; actualizar |
+| GET, POST /api/invoices | listar y crear facturas |
+| GET /api/invoices/{invoice_id} | detalle de factura |
+| POST /api/invoices/{invoice_id}/payments | registrar pago |
+| GET, POST /api/promises | listar y crear promesas |
+| GET, POST /api/reminders | listar y registrar recordatorios |
+| POST /api/reminders/{reminder_id}/simulate | simular notificación |
+| GET /api/reminders/{reminder_id}/history | consultar historial |
+| GET /api/alerts | listar alertas |
+| GET, PUT /api/policy | consultar o cambiar política |
+| POST /api/evaluate | evaluar con fecha actual del servidor |
+| POST /api/clients/{client_id}/restriction | restringir manualmente con motivo |
+| POST /api/clients/{client_id}/lift | levantar con motivo si la política lo permite |
+
+Validaciones devuelven 422, ausencia 404 y diversos conflictos 409. No hay rutas para cancelar promesas ni resolver alertas manualmente. No hay autenticación ni endpoints IA/MCP; el prototipo está destinado a uso local. La publicación de esta lista no equivale a probar cada ruta individualmente.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3 incorpora operaciones de catálogo y creación/consulta de facturas detalladas; la validación y cálculo de importes se efectúa en servidor. Consultar OpenAPI local para contrato exacto.
+
+Contrato fase 4.3: `GET/POST /api/products`, `GET/PUT /api/products/{id}`; `name`, `reference`, `kind` (`good`/`service`), `cost_cents`, `price_cents`, `description`, `active`. Las facturas detalladas reciben líneas `product_id`, `description`, `quantity` entera y `unit_price_cents`, con `tax_rate` 0 o 7.

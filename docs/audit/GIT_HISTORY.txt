@@ -1,0 +1,12 @@
+Historial observado antes de los cambios de auditoría
+Comando: git -c "safe.directory=C:/Users/stela/Documents/II SEMESTRE 2026/TE_II/Semestral/CobraTo" log --all --oneline --graph --decorate
+Código de salida: 0
+
+* b732287 (HEAD -> develop, origin/develop) docs(agent-coordinator): documentar trazabilidad de GitHub
+* e038736 (origin/fix/COB-013-etiquetas-contexto, fix/COB-013-etiquetas-contexto) fix(agent-dev): corregir etiquetas y contexto COB-013
+* 3dcd0d8 (origin/feature/COB-002-prototipo, feature/COB-002-prototipo) docs(agent-reviewer): registrar revisión y demo COB-013
+* ca5a986 test(agent-qa): validar reglas y API COB-012
+* 2a5395a feat(agent-dev): implementar cartera y reglas COB-003 a COB-011
+* a59f7c7 feat(agent-dev): crear interfaz de cartera COB-007
+* 846b4b1 docs(agent-architect): actualizar alcance autorizado COB-001
+* 0b8552e (origin/main, main) docs(agent-analyst): documentar descubrimiento inicial COB-001

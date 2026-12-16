@@ -1,0 +1,8 @@
+El estado inicial, observado antes de generar evidencias, era limpio: ## develop...origin/develop.
+La captura siguiente se realizó durante la auditoría: el capturador temporal y docs/audit ya existían; el capturador se retiró después.
+Comando: git -c "safe.directory=C:/Users/stela/Documents/II SEMESTRE 2026/TE_II/Semestral/CobraTo" status --short --branch
+Código de salida: 0
+
+## develop...origin/develop
+?? audit_capture_temp.py
+?? docs/audit/
