@@ -62,3 +62,5 @@ Actualización: `7ae5da0`, `a891e87` y `5cb8a8e` publicados e integrados en deve
 
 ## Fase 4.4.1 — observación de COB-019
 [Issue #25](https://github.com/Stelar0720/Semestral_Topicos_II/issues/25), creado durante esta corrección y añadido al Project. Rama `fix/COB-019-experiencia-facturas`; commits `002f89d` y `517f2d7`. Revisión independiente local; PR #17 permanece en borrador sin fusionar. Consultar resultados posteriores de Actions.
+
+Integración posterior: fix y develop publicados en `4e27c8f`; [Actions 49699408967](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699408967) en develop y [49699409251](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699409251) en fix terminaron correctamente. Issue #25 en In Review; PR #17 sigue abierto en borrador. Capturas archivadas y revalidación del director pendientes.

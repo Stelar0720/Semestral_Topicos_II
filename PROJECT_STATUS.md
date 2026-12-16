@@ -2,6 +2,8 @@
 
 ## Estado vigente — fase 4.4.1, 2026-12-15
 
+**GitHub:** commits `002f89d`, `517f2d7` y `4e27c8f` publicados en la rama de corrección e integrados por avance rápido en `develop`. [Actions 49699408967](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699408967) pasó en develop y [49699409251](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699409251) en la rama de corrección para `4e27c8f`; no representan commits documentales posteriores. Issue #25 en In Review; PR #17 actualizado y en borrador. El candidato `../CobraTo_Release_Candidate_v4.zip` no es entrega final y conserva pendiente la exportación de capturas y revalidación de Jack.
+
 Jack solicitó y autorizó una corrección de experiencia tras probar CobraTo. Facturas ahora dispone de listado con búsqueda y filtro, formulario independiente con líneas e ITBMS, advertencia de descarte, detalle histórico y registro de pagos sin salir del documento. La creación por interfaz exige productos; la API conserva compatibilidad con facturas manuales históricas. No hay borradores persistentes. Revalidación y aceptación final de Jack pendientes.
 
 Issue [#25](https://github.com/Stelar0720/Semestral_Topicos_II/issues/25), rama `fix/COB-019-experiencia-facturas`; commits `002f89d` (interfaz) y `517f2d7` (pruebas). Reviewer revisó independientemente; Developer corrigió advertencia al cerrar y tratamiento de errores posteriores al registro. QA: 79 aprobadas, 1 omitida, 1 advertencia, 10.68 s, salida 0; dos fallas anteriores de simuladores fueron corregidas. Validación visual con datos aislados: total USD 1,016.50, pago USD 100, saldo USD 916.50; factura histórica sin líneas consultada. La exportación de las cinco capturas solicitadas a archivos locales permanece pendiente; no se afirma evidencia archivada.
@@ -10,7 +12,7 @@ Participaron Developer, QA, Reviewer y coordinador; detalle en `docs/ai-log.md`.
 
 ## Instantánea histórica — fase 4.3, 2026-12-15 (Panamá)
 
-**Inicio para aceptación:** a solicitud de Jack se inició Uvicorn en `http://127.0.0.1:8000`, con una nueva base ficticia `acceptance_demo_20261215.db` independiente de la base preexistente. Verificado HTTP 200, seis clientes ficticios y cartera de 2.150.000 centavos. No se realizó aceptación humana. Esta nota y la entrada correspondiente del AI log quedan pendientes de commit.
+**Inicio para aceptación:** a solicitud de Jack se inició Uvicorn en `http://127.0.0.1:8000`, con una nueva base ficticia `acceptance_demo_20261215.db` independiente de la base preexistente. Verificado HTTP 200, seis clientes ficticios y cartera de 2.150.000 centavos. No se realizó aceptación humana. La nota y la entrada correspondiente del AI log se incorporaron durante fase 4.4.1.
 
 
 **Integración y CI:** los commits `7ae5da0`, `a891e87` y `5cb8a8e` se integraron por avance rápido y se publicaron en `develop` y la rama feature. [Actions 49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) pasó para `5cb8a8e` en develop; [49695974634](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695974634) pasó en feature. El issue #23 quedó abierto en In Review y PR #17 actualizado, abierto y en borrador. CI referida corresponde a ese commit, no a documentación posterior. El paquete candidato es `../CobraTo_Release_Candidate_v3.zip`; no implica aceptación ni entrega definitiva.
