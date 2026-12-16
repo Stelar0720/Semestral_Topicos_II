@@ -1,5 +1,13 @@
 # CobraTo — documento maestro de seguimiento
 
+**Identidad visual, 2026-12-16:** Jack proporcionó el logo y favicon para la aplicación en main. Se añadieron los archivos PNG y se integraron en la navegación y pestaña; el logo y la referencia del favicon se comprobaron en navegador aislado. La ejecución de prueba con SQLite en memoria no cargó el dashboard por aislamiento entre conexiones; esta prueba solo verifica la identidad visual. Cambios pendientes de commit y publicación al momento de esta anotación.
+
+**Captura PNG:** se guardó una captura del dashboard desde la ventana local de CobraTo como `../CobraTo-dashboard.png` usando Paint. Se utilizó la instancia local existente; no se modificaron sus datos. Las demás imágenes siguen pendientes.
+
+**Intento de exportación de capturas:** se volvió a abrir la copia aislada de develop con datos ficticios y se obtuvo una captura del dashboard. La política de seguridad del navegador bloqueó la ruta de exportación intentada; no se generaron archivos PNG. Sin cambios de aplicación ni datos personales.
+
+**Capturas para reporte, 2026-12-16:** se ejecutó una copia aislada de `develop` (`ae81cdc`) con datos ficticios y se capturaron en navegador las pantallas de resumen, clientes, productos, facturas, formulario y alertas. Las imágenes se mostraron durante la intervención, pero no se exportaron a archivos locales. La base personal no se utilizó. Esta anotación queda pendiente de commit.
+
 ## Estado posterior a publicación — v1.0.0
 
 El director confirmó pruebas personales y autorizó cierre, integración y publicación; esto no certifica cada casilla del formulario. PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) fusionado en `main` mediante commit `a142889d39e495bd176425e52057e56ac55eab8b`; [Actions 49712763044](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49712763044) pasó para ese commit. [Release v1.0.0](https://github.com/Stelar0720/Semestral_Topicos_II/releases/tag/v1.0.0) y tag apuntan a ese commit. El [Project](https://github.com/users/Stelar0720/projects/5) ya era público al consultarse; comprobación anónima no realizada. Issues: 3 cerrados y 18 abiertos; #20 y #21 cerrados en esta fase, los restantes se conservan para revisión de evidencia y pendientes.
