@@ -1,5 +1,13 @@
 # CobraTo — documento maestro de seguimiento
 
+## Cierre técnico 4.5 — en curso
+
+Jack confirmó haber realizado pruebas y aceptación inicial, validado facturación y ajustes visuales, y autorizó integrar PR #17 y publicar v1.0.0. Ello no acredita cada casilla ni dispositivos específicos; formulario histórico conservado. El rediseño azul quedó consolidado localmente en `85a394c` y sus guías y registro en `92d4f64`. Integración y release aún no verificadas al escribir esta sección.
+
+Python 3.14.3 en Windows: `python -m pytest tests -q -p no:cacheprovider --basetemp <temporal>`: 79 aprobadas, 1 omitida (symlink), 1 advertencia Starlette/httpx, 13.40 s, salida 0. La ejecución genérica previa falló al recoger cuatro carpetas temporales locales inaccesibles; no se borraron. `pip check`, `node --check`, `git diff --check`, inicialización limpia, endpoints, persistencia y semilla ficticia aislada con Bosque y Horizonte verificados. La prueba fue sobre código equivalente al commit `85a394c` con documentación pendiente. Las capturas finales y validación móvil no han sido verificadas.
+
+El Project fue consultado como público; no se cambió su visibilidad durante esta intervención. Falta revisión exhaustiva de contenido histórico antes de concluir ausencia de datos sensibles. PR #17 estaba abierto en borrador; ninguna publicación v1.0.0 ha sido comprobada todavía. La presentación y entrega siguen pendientes.
+
 **Estado de GitHub verificado:** `develop` y el PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) apuntaban a `4b39633` en la consulta del 15 de diciembre; PR abierto en borrador, sin fusión. [GitHub Actions 49699562731](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699562731) terminó correctamente para ese commit. El rediseño azul, sus pruebas, las guías de interfaz, la propuesta y las entradas recientes de `docs/ai-log.md` siguen siendo cambios locales sin commit; no están incluidos en ese resultado de CI. La aceptación humana y la validación móvil permanecen pendientes. Esta actualización del estado documenta esos cambios sin publicarlos como implementación.
 
 ## Recarga de identidad visual — 2026-12-15

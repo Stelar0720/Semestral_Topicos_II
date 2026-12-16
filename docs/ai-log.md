@@ -123,3 +123,6 @@ El usuario aprobó la propuesta y solicitó aplicarla a todo CobraTo. El agente 
 
 ## 2026-12-15 — recarga del diseño azul
 El usuario informó que seguía viendo el diseño anterior. El agente observó el resumen verde en Brave, versionó las referencias a CSS y JS y recargó sin caché; el resumen apareció azul. HTTP confirmó la referencia versionada y CSS 200; `git diff --check` pasó. No se verificaron visualmente los demás módulos ni móvil. No se alteraron datos ni se atribuye aceptación humana.
+
+## Fase 4.5 — cierre solicitado
+Jack confirmó pruebas personales y autorizó el cierre y publicación. El coordinador ejecutó pytest dirigido a tests: 79 aprobadas, 1 omitida y 1 advertencia en 13.40 s, salida 0; la ejecución genérica previa se detuvo con cuatro errores de permisos en carpetas temporales ajenas. pip check y node --check pasaron. Inicio limpio, endpoints, persistencia y demo Bosque/Horizonte se comprobaron con bases temporales aisladas. Reviewer revisó políticas e historial por patrones, sin certificar ausencia absoluta de datos sensibles; alcance y resultados adicionales figuran en PROJECT_STATUS. No se alteró la base de aceptación.

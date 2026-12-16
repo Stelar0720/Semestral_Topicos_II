@@ -82,3 +82,6 @@ Observaciones: ____________________ Fecha: __________ Resultado: __________
 - [ ] Comprobar formulario individual, productos, totales, restricciones y advertencia de descarte.
 - [ ] Registrar factura y pago; comprobar saldo y consulta de facturas históricas sin líneas.
 Observaciones: ____________________ Fecha: __________ Resultado: __________
+
+## Confirmación del director — solicitud de fase 4.5
+Jack García indicó haber realizado pruebas personales, aceptación inicial, validación de la experiencia de facturación y pruebas finales de diseño; expresó satisfacción con la funcionalidad y autorizó cierre técnico, integración y publicación. Esta declaración no identifica resultados por casilla, firma ni validación de dispositivos específicos. Las casillas anteriores se conservan sin modificar.

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Cierre técnico solicitado — fase 4.5
+- Jack comunicó sus pruebas personales y autorizó la consolidación y publicación. El estado de integración, CI y lanzamiento se verifica en PROJECT_STATUS.md.
+- Se conservan los cambios de identidad azul, facturas, COB-018 y COB-019 y los registros históricos.
+
+
 ## Fase 4.1 — en desarrollo
 - COB-018: cambio aprobado por Jack para control por saldo vencido acumulado, umbral general e individual, alertas de cliente y restricciones por causas independientes; validación y aceptación pendientes.
 
