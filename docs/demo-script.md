@@ -44,3 +44,6 @@ Con la demo restaurada, Horizonte presenta saldo total USD 12,000 y vencido USD 
 
 ## Fase 4.3 — catálogo y facturas
 Con una base limpia crear un cliente ficticio, un bien y un servicio. Registrar 2 bienes a USD 350 y un servicio a USD 250: subtotal USD 950, ITBMS 7% USD 66.50 y total USD 1,016.50. Al registrar un pago de USD 100 el saldo es USD 916.50. Se verificó en navegador aislado; la semilla demo conserva Bosque y Horizonte.
+
+## Recorrido de facturas — fase 4.4.1
+Abrir Facturas, seleccionar Nuevo, cliente y productos; comprobar vencimiento e ITBMS, registrar y abrir el detalle. Registrar un pago y observar el saldo actualizado. Para datos ficticios solamente.

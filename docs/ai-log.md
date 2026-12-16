@@ -101,3 +101,11 @@ Resultado final QA: 59 aprobadas, una omitida, una advertencia, 9.10 s, salida 0
 Ejecución final QA: 78 aprobadas, una omitida, una advertencia, 10.51 s, salida 0. Una ejecución intermedia tuvo 77 errores de preparación al borrarse concurrentemente su carpeta temporal; se repitió en una ruta independiente. Reviewer confirmó correcciones; no ejecutó prueba de concurrencia real.
 
 Se integró y publicó COB-019 en develop hasta `5cb8a8e`, con CI [49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) exitosa. Issue #23 en revisión, PR #17 en borrador.
+
+## Inicio local para aceptación — 2026-12-15
+Jack solicitó ejecutar CobraTo tras un error al invocar el entorno desde otra carpeta. El coordinador inicializó una base ficticia nueva `acceptance_demo_20261215.db` y arrancó Uvicorn en localhost:8000 sin restaurar la base preexistente. Verificación: HTTP 200, seis clientes ficticios, cartera 2.150.000 centavos. No se ejecutaron pruebas automatizadas nuevas ni se registró aceptación humana. Próximo paso: pruebas personales de Jack.
+
+## 2026-12-15 — fase 4.4.1, observación de Jack
+Jack solicitó y autorizó reorganizar la experiencia de facturas tras sus pruebas personales; esta observación no constituye aceptación final. Developer Agent modificó app/static/app.js y style.css; QA Agent incorporó regresión y ajustó los simuladores existentes; Reviewer Agent revisó independientemente y detectó riesgos de descarte y de refresco tras guardar; Developer los corrigió. El coordinador integró y validó en navegador aislado. Modelo de agentes no verificado.
+QA: `.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp <temporal>`: 79 aprobadas, 1 omitida, 1 advertencia, 10.68 s, salida 0. Dos fallos anteriores provenían de simuladores sin `window.addEventListener`; corregidos sin eliminar pruebas. Omisión por permisos de enlaces simbólicos, advertencia Starlette/httpx.
+Navegador: listado, formulario independiente, líneas, factura histórica sin líneas, registro y pago; total USD 1,016.50, pago USD 100 y saldo USD 916.50, con base temporal ficticia. Las capturas reales se tomaron durante la sesión; su exportación a archivos locales quedó pendiente por limitación de la herramienta. Revalidación del director pendiente.

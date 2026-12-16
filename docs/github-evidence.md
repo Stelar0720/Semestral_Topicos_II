@@ -59,3 +59,6 @@ Actualización posterior: commits `ec2d80f` y `53dd68c` publicados en feature y 
 Issue [#23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23) creado durante el trabajo, incorporado al Project como P0, Development, Developer Agent e In Progress. Rama `feature/COB-019-productos-facturas`; PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) debe permanecer en borrador y sin fusionar.
 
 Actualización: `7ae5da0`, `a891e87` y `5cb8a8e` publicados e integrados en develop; issue #23 abierto y en In Review. [Actions 49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) pasó en develop y [49695974634](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695974634) en feature para `5cb8a8e`. PR #17 actualizado sin fusionar; comprobaciones para commits posteriores deben consultarse aparte.
+
+## Fase 4.4.1 — observación de COB-019
+[Issue #25](https://github.com/Stelar0720/Semestral_Topicos_II/issues/25), creado durante esta corrección y añadido al Project. Rama `fix/COB-019-experiencia-facturas`; commits `002f89d` y `517f2d7`. Revisión independiente local; PR #17 permanece en borrador sin fusionar. Consultar resultados posteriores de Actions.

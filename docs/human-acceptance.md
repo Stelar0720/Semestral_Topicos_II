@@ -76,3 +76,9 @@ Observaciones: ____________________ Fecha: __________ Resultado: __________
 - [ ] Registrar facturas manuales y detalladas, comprobar cantidad entera, ITBMS 0/7% y datos históricos.
 - [ ] Validar pago y dashboard, crédito restringido y ambas modalidades de inicialización.
 Observaciones: ____________________ Fecha: __________ Resultado: __________
+
+## Revalidación de facturas — fase 4.4.1 (pendiente de Jack)
+- [ ] Revisar listado, buscador, filtros y apertura de facturas.
+- [ ] Comprobar formulario individual, productos, totales, restricciones y advertencia de descarte.
+- [ ] Registrar factura y pago; comprobar saldo y consulta de facturas históricas sin líneas.
+Observaciones: ____________________ Fecha: __________ Resultado: __________

@@ -47,3 +47,6 @@ Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II. El [Pr
 ## Catálogo y facturas detalladas — fase 4.3
 
 Productos permite registrar bienes y servicios en USD, archivarlos y reactivarlos. Las facturas manuales siguen aceptando un monto final; las facturas detalladas conservan sus líneas históricas y calculan ITBMS simplificado de 0% o 7%. Las cantidades son enteras. La API y OpenAPI locales detallan los campos; no es facturación fiscal.
+
+## Facturas — revisión 4.4.1
+Facturas presenta un listado con búsqueda y estado. Nuevo abre una página independiente para registrar líneas de productos; las facturas históricas manuales siguen siendo consultables. El documento registrado permite consultar pagos y registrar un pago pendiente. Descartar advierte cuando hay cambios sin guardar. La API conserva compatibilidad con la modalidad manual.

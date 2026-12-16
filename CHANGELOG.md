@@ -13,3 +13,7 @@
 ## Fase 4.3 — catálogo y facturas detalladas
 
 Fase 4.3 en desarrollo: catálogo de productos y servicios, facturas con líneas e ITBMS simplificado y modalidad de inicio limpio. Resultados de verificación se registran por separado.
+
+## Fase 4.4.1 — experiencia de facturas
+- Listado con búsqueda, formulario independiente, detalle histórico y pagos desde la factura.
+- Confirmación de descarte y prevención de envíos consecutivos; sin borradores persistentes.

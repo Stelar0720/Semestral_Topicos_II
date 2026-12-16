@@ -26,3 +26,6 @@ Pendientes: revisión visual y accesibilidad, validación humana de reglas y rec
 ## Fase 4.3 — catálogo y facturas detalladas
 
 Fase 4.3: crear/editar/archivar/reactivar productos, facturar líneas con impuesto 0 o 7%, mantener datos históricos, rechazar productos archivados y clientes restringidos, probar pagos y dashboard, e iniciar tanto limpio como con demo ficticia.
+
+## Revalidación de experiencia 4.4.1
+Desde Facturas se busca y abre el listado o el documento; la creación requiere líneas, calcula totales y comprueba crédito; descartar avisa si hay cambios; los registros históricos y pagos se consultan desde el documento. La revalidación personal del director está pendiente.

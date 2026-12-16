@@ -117,3 +117,6 @@ Estado de fase 2.5: Jack autorizó el prototipo y su gestión en GitHub. Los iss
 - Historia: Como responsable de gestión de cobros, quiero crear productos y servicios y utilizarlos en facturas, para registrar operaciones comerciales completas y demostrar su impacto en cuentas por cobrar.
 - Aceptación: catálogo con búsqueda, filtros y archivado; factura manual y detallada; ITBMS 0/7% en centavos con redondeo al centavo más cercano (mitad hacia arriba); datos históricos; motor de cobros y bloqueo respetados; inicialización limpia y demo segura.
 - Prioridad P0; dependencias COB-003, COB-004, COB-005, COB-010 y COB-018; responsable Developer Agent; issue [#23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23), rama feature/COB-019-productos-facturas. Implementado; revisión y aceptación humana pendientes.
+
+## Observación COB-019 — experiencia de facturas
+Como usuario quiero navegar entre listado y documento individual para registrar y consultar facturas y pagos. Criterios: filtros, líneas, registro directo, descarte advertido, historial y pago en vista individual. Prioridad P1; depende de COB-019; responsable Developer Agent; [issue #25](https://github.com/Stelar0720/Semestral_Topicos_II/issues/25). Implementación y revisión técnica completadas; revalidación de Jack pendiente.
