@@ -89,3 +89,13 @@
 - Decisión humana: fase 4.1 autorizada por Jack; no se atribuye aceptación final. Próximo paso: validación final y revisión del PR.
 
 Resultado final QA: 59 aprobadas, una omitida, una advertencia, 9.10 s, salida 0. Reviewer inspeccionó independientemente la guardia final. `ec2d80f` y `53dd68c` publicados e integrados en develop; [Actions 49438880769](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438880769) pasó en `53dd68c`. Issue #22 quedó en revisión, PR #17 sigue borrador.
+
+## 2026-12-15 — fase 4.3, COB-019
+- Director Jack García autorizó catálogo y facturas detalladas como última ampliación y confirmó cantidades enteras.
+- Participantes reales: Architect Agent definió modelo, API y documentación; Developer Agent implementó backend, semilla y corrección de defaults SQLite; QA Agent creó y ejecutó regresiones; Reviewer Agent detectó codificación alterada, validación insuficiente y carrera de escritura y revisó las correcciones; coordinador implementó interfaz y ejecutó prueba en navegador. Modelo heredado del entorno, identidad concreta no verificada.
+- Instrucción: catálogo archivado, facturas manuales o con líneas, ITBMS simplificado, dos inicializaciones y preservación de cobros. Archivos: app/, tests/, specs/, README, CHANGELOG y docs de trazabilidad.
+- Resultado: se reparó codificación, alternancia de formulario, validación estricta, bloqueo de escritura y defaults de SQL tras hallazgos. QA inicial detectó 14 fallos, corregidos; ejecución posterior: 73 aprobadas, una omitida y una advertencia, 10.21 s, salida 0. Ver PROJECT_STATUS para ejecución final posterior.
+- Validación visual: base aislada vacía, cliente, bien y servicio; subtotal 950, impuesto 66.50, total 1016.50, pago 100 y cartera 916.50; factura manual también registrada. No constituye aceptación humana.
+- Límites: symlink omitido por Windows y advertencia Starlette/httpx; no hay migración automática; backup antes de reset demo marcado. Próximo paso: revisión de Jack.
+
+Ejecución final QA: 78 aprobadas, una omitida, una advertencia, 10.51 s, salida 0. Una ejecución intermedia tuvo 77 errores de preparación al borrarse concurrentemente su carpeta temporal; se repitió en una ruta independiente. Reviewer confirmó correcciones; no ejecutó prueba de concurrencia real.

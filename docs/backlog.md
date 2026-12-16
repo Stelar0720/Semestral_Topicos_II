@@ -111,3 +111,9 @@ Estado de fase 2.5: Jack autorizó el prototipo y su gestión en GitHub. Los iss
 - COB-016: validación visual y ensayo de presentación; P0, Human; depende de COB-012/013; [issue #3](https://github.com/Stelar0720/Semestral_Topicos_II/issues/3), Todo. Aceptación: recorrido visual y observaciones de Jack.
 - COB-017: preparación de entrega académica; P1, Human; depende de COB-012/013; [issue #7](https://github.com/Stelar0720/Semestral_Topicos_II/issues/7), Todo. Aceptación: rúbrica, enlaces y entregables verificados.
 
+
+## COB-019 — Catálogo y facturas detalladas
+
+- Historia: Como responsable de gestión de cobros, quiero crear productos y servicios y utilizarlos en facturas, para registrar operaciones comerciales completas y demostrar su impacto en cuentas por cobrar.
+- Aceptación: catálogo con búsqueda, filtros y archivado; factura manual y detallada; ITBMS 0/7% en centavos con redondeo al centavo más cercano (mitad hacia arriba); datos históricos; motor de cobros y bloqueo respetados; inicialización limpia y demo segura.
+- Prioridad P0; dependencias COB-003, COB-004, COB-005, COB-010 y COB-018; responsable Developer Agent; issue [#23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23), rama feature/COB-019-productos-facturas. Implementado; revisión y aceptación humana pendientes.

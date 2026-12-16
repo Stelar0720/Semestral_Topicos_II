@@ -17,3 +17,10 @@ El código de `app/services.py` y `app/main.py` es la referencia de esta versió
 - Recordatorios se registran y simulan con historial; no envían mensajes externos. El sistema usa la fecha local del servidor para evaluación. El dashboard público no admite reconstrucción histórica: rechaza `as_of` diferente de hoy. Las pruebas internas pueden invocar los servicios con fechas controladas.
 
 La referencia original contiene reglas y dependencias distintas, documentadas en `docs/discovery.md`; no se copiaron sus datos ni se presupone equivalencia funcional completa.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3: bienes y servicios activos pueden generar líneas. Precio y descripción de línea se conservan históricamente. ITBMS académico 0% o 7% se aplica al subtotal, con redondeo a centavos; factura manual conserva su monto final sin impuesto agregado. Las restricciones vigentes se aplican a ambas modalidades.
+
+El impuesto se calcula en centavos como `(subtotal_centavos * tasa + 50) // 100`, redondeo a centavo más cercano con mitad hacia arriba. Cantidad entera positiva confirmada por Jack.

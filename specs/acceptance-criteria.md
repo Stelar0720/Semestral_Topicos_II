@@ -21,3 +21,8 @@ QA reportó **23 pruebas automatizadas satisfactorias** para la implementación 
 | Datos demo | semilla ficticia; `tests/test_demo_seed.py` |
 
 Pendientes: revisión visual y accesibilidad, validación humana de reglas y recorrido completo, casos adicionales de promesas generales y condiciones temporales, migración de esquemas existentes y ejecución de CI si se autoriza. El módulo Odoo original y sus pruebas no se ejecutaron durante el descubrimiento.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3: crear/editar/archivar/reactivar productos, facturar líneas con impuesto 0 o 7%, mantener datos históricos, rechazar productos archivados y clientes restringidos, probar pagos y dashboard, e iniciar tanto limpio como con demo ficticia.

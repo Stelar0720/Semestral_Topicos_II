@@ -41,3 +41,6 @@ Completo significa evidencia disponible para ese elemento, no aprobación total 
 
 ## Fase 4.1 — Horizonte ficticio
 Con la demo restaurada, Horizonte presenta saldo total USD 12,000 y vencido USD 11,000, con 15 días de atraso; el umbral general es USD 10,000. Su restricción y alerta se originan por saldo vencido. Registrar USD 2,000 en DEMO-007 deja USD 9,000 vencidos y levanta esta restricción si no hay otra causa. No usar datos reales.
+
+## Fase 4.3 — catálogo y facturas
+Con una base limpia crear un cliente ficticio, un bien y un servicio. Registrar 2 bienes a USD 350 y un servicio a USD 250: subtotal USD 950, ITBMS 7% USD 66.50 y total USD 1,016.50. Al registrar un pago de USD 100 el saldo es USD 916.50. Se verificó en navegador aislado; la semilla demo conserva Bosque y Horizonte.

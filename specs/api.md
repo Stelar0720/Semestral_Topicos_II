@@ -24,3 +24,10 @@ Rutas en `app/main.py`; JSON con fechas ISO y montos en centavos. El detalle int
 | POST /api/clients/{client_id}/lift | levantar con motivo si la política lo permite |
 
 Validaciones devuelven 422, ausencia 404 y diversos conflictos 409. No hay rutas para cancelar promesas ni resolver alertas manualmente. No hay autenticación ni endpoints IA/MCP; el prototipo está destinado a uso local. La publicación de esta lista no equivale a probar cada ruta individualmente.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3 incorpora operaciones de catálogo y creación/consulta de facturas detalladas; la validación y cálculo de importes se efectúa en servidor. Consultar OpenAPI local para contrato exacto.
+
+Contrato fase 4.3: `GET/POST /api/products`, `GET/PUT /api/products/{id}`; `name`, `reference`, `kind` (`good`/`service`), `cost_cents`, `price_cents`, `description`, `active`. Las facturas detalladas reciben líneas `product_id`, `description`, `quantity` entera y `unit_price_cents`, con `tax_rate` 0 o 7.

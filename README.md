@@ -9,11 +9,10 @@ Python 3.14 y pip (instalación limpia verificada en Windows con Python 3.14.3).
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe -m app.seed
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abrir http://127.0.0.1:8000. En macOS/Linux utilizar `.venv/bin/python` en lugar de `.venv\Scripts\python.exe`. **Inicialice la demo antes de iniciar el servidor:** la aplicación crea tablas al arrancar y el inicializador se niega a modificar una base sin marca de demostración. El servidor usa por defecto `demo.db` en esta carpeta, ignorada por Git. Para otra base SQLite, configurar `DATABASE_URL`; el inicializador nunca la modifica.
+Abrir http://127.0.0.1:8000. En macOS/Linux utilizar `.venv/bin/python` en lugar de `.venv\Scripts\python.exe`. **Inicio limpio:** con una ruta de base nueva, el servidor crea la estructura y políticas sin registros comerciales. Para una demo, detenga el servidor e inicialice en una ruta nueva con `.\.venv\Scripts\python.exe -m app.seed` antes del primer arranque; para restaurar una demo marcada existente consulte la sección siguiente. El inicializador no sustituye automáticamente bases existentes. El servidor usa por defecto `demo.db` en esta carpeta, ignorada por Git. Para otra base SQLite, configurar `DATABASE_URL`; el inicializador nunca la modifica.
 
 ## Restaurar la demostración
 
@@ -25,7 +24,7 @@ Detener primero el servidor y ejecutar:
 .\.venv\Scripts\python.exe -m app.seed --reset
 ```
 
-Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rechazan bases sin marca y enlaces simbólicos. La restauración elimina las modificaciones hechas a esa demo. No usar información real. Las fechas de la semilla son relativas al día actual. Si la aplicación se inició antes de la semilla y creó una base sin marcador, no se restaurará automáticamente; inspeccionar esa base y resolverla manualmente, sin borrar datos que se necesiten.
+Se restauran solo los datos ficticios de `demo.db` con marcador válido; se rechazan bases sin marca y enlaces simbólicos. La restauración elimina las modificaciones hechas a esa demo. No usar información real. Las fechas de la semilla son relativas al día actual. El arranque limpio crea también el marcador de demo; no ejecute --reset sin respaldar primero los datos que desee conservar. El comando seed solo actúa sobre demo.db, no sobre una ruta personalizada en DATABASE_URL.
 
 ## Pruebas
 
@@ -44,3 +43,7 @@ Un usuario local, una moneda (USD), sin autenticación ni seguridad para exponer
 ## Git
 
 Repositorio público: https://github.com/Stelar0720/Semestral_Topicos_II. El [Project](https://github.com/users/Stelar0720/projects/5) organiza issues creados después del desarrollo inicial. `main` conserva la base estable inicial; `develop` integra cambios revisados; `feature/*` y `fix/*` identifican trabajo por historia. El [PR borrador #17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) propone integrar develop en main y no ha sido fusionado. Las revisiones locales y contribuciones reales se registran en `docs/review.md` y `docs/ai-log.md`; los mensajes de commit describen roles y no sustituyen la identidad Git real.
+
+## Catálogo y facturas detalladas — fase 4.3
+
+Productos permite registrar bienes y servicios en USD, archivarlos y reactivarlos. Las facturas manuales siguen aceptando un monto final; las facturas detalladas conservan sus líneas históricas y calculan ITBMS simplificado de 0% o 7%. Las cantidades son enteras. La API y OpenAPI locales detallan los campos; no es facturación fiscal.

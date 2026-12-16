@@ -70,3 +70,9 @@ Comprueba el commit y sus datos con `git log -1 --format=fuller`. El commit solo
 - [ ] Verificar causas de restricción, alerta y levantamiento con Horizonte.
 - [ ] Comprobar conservación de restricciones manuales y políticas autorizadas.
 Observaciones: ____________________ Fecha: __________ Resultado: __________
+
+## Verificación fase 4.3 — pendiente de Jack
+- [ ] Crear, editar, buscar, filtrar, archivar y reactivar productos.
+- [ ] Registrar facturas manuales y detalladas, comprobar cantidad entera, ITBMS 0/7% y datos históricos.
+- [ ] Validar pago y dashboard, crédito restringido y ambas modalidades de inicialización.
+Observaciones: ____________________ Fecha: __________ Resultado: __________

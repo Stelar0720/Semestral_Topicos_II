@@ -17,3 +17,8 @@
 | policy | tolerancia, umbrales crítico, bloqueo y levantamiento, días preventivos |
 
 El vencimiento de la factura queda almacenado, pero no se conserva un campo independiente con la condición aplicada. Saldo y antigüedad se derivan. Los estados e indicadores se calculan según el código; `create_all` no actualiza bases previas. Moneda, roles y esquema de migración quedan como decisiones pendientes.
+
+
+## Fase 4.3 — catálogo y facturas detalladas
+
+Fase 4.3: Product representa catálogo, estado y precios en centavos; InvoiceLine conserva referencia, descripción, cantidad, precio y total históricos. Invoice conserva subtotal, impuesto y total para facturas detalladas; facturas manuales existentes permanecen válidas.

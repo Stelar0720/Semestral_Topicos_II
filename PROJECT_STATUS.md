@@ -1,6 +1,20 @@
 # CobraTo — documento maestro de seguimiento
 
-## Estado vigente — fase 4.1, 2026-12-14 20:30 (Panamá)
+## Estado vigente — fase 4.3, 2026-12-15 (Panamá)
+
+Jack autorizó como última ampliación el catálogo y facturas detalladas, y confirmó cantidades enteras. COB-019 [issue #23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23), rama `feature/COB-019-productos-facturas`: código `7ae5da0`, pruebas `a891e87`; consultar Git para commits y publicación posteriores. Se mantiene PR #17 en borrador, sin fusión ni aceptación de Jack. Las secciones anteriores se preservan como historia.
+
+Se añadieron entidades Product e InvoiceLine, menú Productos, búsqueda, filtros, edición, archivado/reactivación, selección de líneas, consulta histórica y facturas manuales compatibles. API: `/api/products`, `/api/products/{id}`, POST `/api/invoices` y GET `/api/invoices/{id}`; ver `specs/api.md`. Las líneas conservan descripción, cantidad entera, precio e importe de creación; no alteran el catálogo. ITBMS académico 0/7%, sobre subtotal en centavos; mitad de centavo redondea hacia arriba. Se conserva motor de cobros y control de crédito; SQLite reserva bloqueo de escritura antes de leer el estado.
+
+Inicio limpio: ejecutar servidor con una ruta SQLite nueva crea tablas, marcador y políticas, sin datos comerciales; el dashboard comienza en cero. Demo: con `demo.db` inexistente ejecutar `.\.venv\Scripts\python.exe -m app.seed`. Para una demo marcada existente, detener servidor, respaldar lo necesario y ejecutar explícitamente `python -m app.seed --reset`; elimina sus cambios. `seed` solo actúa sobre `demo.db`, nunca sobre la base personalizada en DATABASE_URL. Las bases sin marca o de esquema antiguo no se migran automáticamente. Instalación y comandos completos: README.
+
+QA independiente, Python 3.14.3: `.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp <temporal>`: 78 aprobadas, 0 fallidas, 1 omitida por permisos de enlaces simbólicos Windows, 1 advertencia Starlette/httpx, 10.51 s, salida 0. QA detectó 14 fallos iniciales de defaults SQLite, corregidos. Una ejecución intermedia tuvo 77 errores de preparación por borrado concurrente de su directorio temporal; repetida satisfactoriamente en ruta independiente. Reviewer revisó código y correcciones, sin identificar otro bloqueante; no ejecutó prueba de concurrencia real.
+
+Prueba visual de agente con BD ficticia aislada: dashboard inicial cero; cliente a 30 días, bien y servicio; subtotal USD 950, impuesto USD 66.50, total USD 1,016.50; pago USD 100 y saldo/dashboard USD 916.50; detalle y factura manual registrados. No representa aceptación humana. Escenarios Bosque y Horizonte se conservan; la semilla incluye productos y una factura detallada sin cambiar totales anteriores. Arquitectura de alto nivel se conserva.
+
+Architect Agent coordinó modelo/API y documentos; Developer Agent backend/semilla; QA Agent pruebas; Reviewer Agent revisión independiente; agente principal interfaz, integración y navegador. Ver `docs/ai-log.md` y `docs/change-control/COB-019.md`. Jack debe validar interfaz y políticas en `docs/human-acceptance.md`; diagrama original pendiente si está disponible; no fusionar PR #17 sin autorización. Candidato v3 se generará tras integración y validación final, sujeto a aceptación.
+
+## Instantánea histórica — fase 4.1, 2026-12-14 20:30 (Panamá)
 
 **Actualización posterior:** la rama `feature/COB-018-saldo-vencido` y `develop` se publicaron tras revisión y se integraron por avance rápido hasta `53dd68c`. GitHub Actions [49438880769](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438880769) completó satisfactoriamente en `develop` para ese commit; también pasó [49438874931](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49438874931) en la rama feature. Issue #22 abierto, Project In Review; PR #17 actualizado y aún en borrador. Los resultados CI corresponden a `53dd68c`, no a commits documentales posteriores. Candidato `../CobraTo_Release_Candidate_v2.zip` generado a partir del commit documental posterior; sujeto a aceptación, no entrega definitiva.
 
