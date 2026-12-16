@@ -1,5 +1,9 @@
 # CobraTo — documento maestro de seguimiento
 
+**Logo blanco, 2026-12-16:** Jack proporcionó una nueva imagen para sustituir el logo lateral; se integró sin fondo blanco y se verificó visualmente con una base temporal vacía. El favicon se conserva. Cambio local pendiente de commit y publicación.
+
+**Consulta de datos en main:** `develop` es ancestro de `main` local (`1109ca2`). `app/seed.py` contiene los escenarios ficticios de Bosque Digital y Horizonte, productos y facturas; las pruebas están versionadas, pero no hay bases SQLite en el árbol Git. Una base nueva arranca sin datos comerciales y la demo se carga explícitamente. Las transacciones de bases locales aisladas no se incorporan automáticamente a Git ni a otra base. Consulta documental local, sin modificar datos.
+
 **Identidad visual, 2026-12-16:** Jack proporcionó el logo y favicon para la aplicación en main. Se añadieron los archivos PNG y se integraron en la navegación y pestaña; el logo y la referencia del favicon se comprobaron en navegador aislado. La ejecución de prueba con SQLite en memoria no cargó el dashboard por aislamiento entre conexiones; esta prueba solo verifica la identidad visual. Cambios pendientes de commit y publicación al momento de esta anotación.
 
 **Captura PNG:** se guardó una captura del dashboard desde la ventana local de CobraTo como `../CobraTo-dashboard.png` usando Paint. Se utilizó la instancia local existente; no se modificaron sus datos. Las demás imágenes siguen pendientes.

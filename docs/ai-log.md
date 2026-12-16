@@ -131,3 +131,6 @@ Publicación: PR #17 fusionado en a142889; CI main 49712763044 exitosa; release 
 
 ## Identidad visual — 2026-12-16
 Jack proporcionó el logo y favicon y solicitó incorporarlos en main. El coordinador integró los PNG en la navegación y el enlace de icono. Verificación visual aislada del logo y de la referencia del favicon; SQLite en memoria no cargó indicadores por aislamiento entre conexiones. No se alteraron datos ni se ejecutó la suite funcional.
+
+## Actualización del logo — 2026-12-16
+Jack solicitó sustituir el logo por su imagen blanca. El coordinador actualizó la referencia y el fondo de la marca; validó visualmente la interfaz con base temporal vacía. No se cambiaron reglas de negocio ni el favicon.
