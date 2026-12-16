@@ -134,3 +134,6 @@ Jack proporcionó el logo y favicon y solicitó incorporarlos en main. El coordi
 
 ## Actualización del logo — 2026-12-16
 Jack solicitó sustituir el logo por su imagen blanca. El coordinador actualizó la referencia y el fondo de la marca; validó visualmente la interfaz con base temporal vacía. No se cambiaron reglas de negocio ni el favicon.
+
+## Favicon actualizado — 2026-12-16
+Jack proporcionó el icono de factura con flecha y solicitó utilizarlo como favicon. El coordinador incorporó el PNG original y actualizó el enlace HTML; verificó la firma PNG y la referencia. Sin cambios funcionales.

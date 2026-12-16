@@ -1,5 +1,7 @@
 # CobraTo — documento maestro de seguimiento
 
+**Favicon actualizado, 2026-12-16:** Jack proporcionó el icono de factura con flecha para sustituir el favicon. Se agregó como PNG y se actualizó la referencia HTML; se comprobó la firma del archivo. Estado al registrar esta nota: cambio local pendiente de commit y publicación.
+
 **Logo blanco, 2026-12-16:** Jack proporcionó una nueva imagen para sustituir el logo lateral; se integró sin fondo blanco y se verificó visualmente con una base temporal vacía. El favicon se conserva. Cambio local pendiente de commit y publicación.
 
 **Consulta de datos en main:** `develop` es ancestro de `main` local (`1109ca2`). `app/seed.py` contiene los escenarios ficticios de Bosque Digital y Horizonte, productos y facturas; las pruebas están versionadas, pero no hay bases SQLite en el árbol Git. Una base nueva arranca sin datos comerciales y la demo se carga explícitamente. Las transacciones de bases locales aisladas no se incorporan automáticamente a Git ni a otra base. Consulta documental local, sin modificar datos.
