@@ -2,6 +2,8 @@
 
 ## Estado vigente — fase 4.3, 2026-12-15 (Panamá)
 
+**Integración y CI:** los commits `7ae5da0`, `a891e87` y `5cb8a8e` se integraron por avance rápido y se publicaron en `develop` y la rama feature. [Actions 49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) pasó para `5cb8a8e` en develop; [49695974634](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695974634) pasó en feature. El issue #23 quedó abierto en In Review y PR #17 actualizado, abierto y en borrador. CI referida corresponde a ese commit, no a documentación posterior. El paquete candidato es `../CobraTo_Release_Candidate_v3.zip`; no implica aceptación ni entrega definitiva.
+
 Jack autorizó como última ampliación el catálogo y facturas detalladas, y confirmó cantidades enteras. COB-019 [issue #23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23), rama `feature/COB-019-productos-facturas`: código `7ae5da0`, pruebas `a891e87`; consultar Git para commits y publicación posteriores. Se mantiene PR #17 en borrador, sin fusión ni aceptación de Jack. Las secciones anteriores se preservan como historia.
 
 Se añadieron entidades Product e InvoiceLine, menú Productos, búsqueda, filtros, edición, archivado/reactivación, selección de líneas, consulta histórica y facturas manuales compatibles. API: `/api/products`, `/api/products/{id}`, POST `/api/invoices` y GET `/api/invoices/{id}`; ver `specs/api.md`. Las líneas conservan descripción, cantidad entera, precio e importe de creación; no alteran el catálogo. ITBMS académico 0/7%, sobre subtotal en centavos; mitad de centavo redondea hacia arriba. Se conserva motor de cobros y control de crédito; SQLite reserva bloqueo de escritura antes de leer el estado.
@@ -12,7 +14,7 @@ QA independiente, Python 3.14.3: `.\.venv\Scripts\python.exe -m pytest -q -p no:
 
 Prueba visual de agente con BD ficticia aislada: dashboard inicial cero; cliente a 30 días, bien y servicio; subtotal USD 950, impuesto USD 66.50, total USD 1,016.50; pago USD 100 y saldo/dashboard USD 916.50; detalle y factura manual registrados. No representa aceptación humana. Escenarios Bosque y Horizonte se conservan; la semilla incluye productos y una factura detallada sin cambiar totales anteriores. Arquitectura de alto nivel se conserva.
 
-Architect Agent coordinó modelo/API y documentos; Developer Agent backend/semilla; QA Agent pruebas; Reviewer Agent revisión independiente; agente principal interfaz, integración y navegador. Ver `docs/ai-log.md` y `docs/change-control/COB-019.md`. Jack debe validar interfaz y políticas en `docs/human-acceptance.md`; diagrama original pendiente si está disponible; no fusionar PR #17 sin autorización. Candidato v3 se generará tras integración y validación final, sujeto a aceptación.
+Architect Agent coordinó modelo/API y documentos; Developer Agent backend/semilla; QA Agent pruebas; Reviewer Agent revisión independiente; agente principal interfaz, integración y navegador. Ver `docs/ai-log.md` y `docs/change-control/COB-019.md`. Jack debe validar interfaz y políticas en `docs/human-acceptance.md`; diagrama original pendiente si está disponible; no fusionar PR #17 sin autorización. Candidato v3 sujeto a aceptación.
 
 ## Instantánea histórica — fase 4.1, 2026-12-14 20:30 (Panamá)
 

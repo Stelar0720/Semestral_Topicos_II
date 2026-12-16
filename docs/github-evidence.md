@@ -57,3 +57,5 @@ Actualización posterior: commits `ec2d80f` y `53dd68c` publicados en feature y 
 
 ## Fase 4.3 — COB-019
 Issue [#23](https://github.com/Stelar0720/Semestral_Topicos_II/issues/23) creado durante el trabajo, incorporado al Project como P0, Development, Developer Agent e In Progress. Rama `feature/COB-019-productos-facturas`; PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) debe permanecer en borrador y sin fusionar.
+
+Actualización: `7ae5da0`, `a891e87` y `5cb8a8e` publicados e integrados en develop; issue #23 abierto y en In Review. [Actions 49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) pasó en develop y [49695974634](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695974634) en feature para `5cb8a8e`. PR #17 actualizado sin fusionar; comprobaciones para commits posteriores deben consultarse aparte.

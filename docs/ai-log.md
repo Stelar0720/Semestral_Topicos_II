@@ -99,3 +99,5 @@ Resultado final QA: 59 aprobadas, una omitida, una advertencia, 9.10 s, salida 0
 - Límites: symlink omitido por Windows y advertencia Starlette/httpx; no hay migración automática; backup antes de reset demo marcado. Próximo paso: revisión de Jack.
 
 Ejecución final QA: 78 aprobadas, una omitida, una advertencia, 10.51 s, salida 0. Una ejecución intermedia tuvo 77 errores de preparación al borrarse concurrentemente su carpeta temporal; se repitió en una ruta independiente. Reviewer confirmó correcciones; no ejecutó prueba de concurrencia real.
+
+Se integró y publicó COB-019 en develop hasta `5cb8a8e`, con CI [49695980070](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49695980070) exitosa. Issue #23 en revisión, PR #17 en borrador.
