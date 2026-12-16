@@ -137,3 +137,6 @@ Jack solicitó sustituir el logo por su imagen blanca. El coordinador actualizó
 
 ## Favicon actualizado — 2026-12-16
 Jack proporcionó el icono de factura con flecha y solicitó utilizarlo como favicon. El coordinador incorporó el PNG original y actualizó el enlace HTML; verificó la firma PNG y la referencia. Sin cambios funcionales.
+
+## Ajuste del favicon — 2026-12-16
+Jack señaló que el favicon era demasiado pequeño en la pestaña. El coordinador creó un contenedor SVG con encuadre ajustado alrededor de la imagen original; XML validado y referencia HTML actualizada. Pendiente de comprobación visual del resultado en Brave.

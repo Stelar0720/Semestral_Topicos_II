@@ -1,5 +1,7 @@
 # CobraTo — documento maestro de seguimiento
 
+**Favicon, 2026-12-16:** Jack observó que el icono se veía pequeño en la pestaña. Se creó un encuadre SVG que reduce el margen del PNG proporcionado, y se actualizó la referencia. El SVG se validó sintácticamente; su apariencia en la pestaña de Brave queda pendiente de verificación. Cambio local al registrar esta nota.
+
 **Favicon actualizado, 2026-12-16:** Jack proporcionó el icono de factura con flecha para sustituir el favicon. Se agregó como PNG y se actualizó la referencia HTML; se comprobó la firma del archivo. Estado al registrar esta nota: cambio local pendiente de commit y publicación.
 
 **Logo blanco, 2026-12-16:** Jack proporcionó una nueva imagen para sustituir el logo lateral; se integró sin fondo blanco y se verificó visualmente con una base temporal vacía. El favicon se conserva. Cambio local pendiente de commit y publicación.
