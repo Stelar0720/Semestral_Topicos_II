@@ -125,7 +125,7 @@ const dialog = {querySelector(s) {return s.includes('client_id') ? controls.clie
 const context = {console, Intl, Date, document: {querySelector(s) {return s==='#modal' ? dialog : {};}, addEventListener() {}}, window:{setTimeout(){},addEventListener(){}}, fetch(){throw Error('unexpected request')}};
 vm.createContext(context);
 let code = fs.readFileSync('app/static/app.js','utf8');
-code = code.replace("$('#menu').onclick=()=>document.body.classList.toggle('menu-open');load('dashboard');",'');
+code = code.slice(0, code.indexOf("$('#menu').onclick="));
 code += `\nclients=[{id:1,name:'Alfa'},{id:2,name:'Bosque'}];
 invoices=[{id:10,client_id:1,number:'A',client_name:'Alfa'},{id:20,client_id:2,number:'B',client_name:'Bosque'}];
 modal=(title,fields)=>{ globalThis.captured=fields; };
