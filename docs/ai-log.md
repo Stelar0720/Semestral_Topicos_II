@@ -111,3 +111,15 @@ QA: `.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --basetemp <tempo
 Navegador: listado, formulario independiente, líneas, factura histórica sin líneas, registro y pago; total USD 1,016.50, pago USD 100 y saldo USD 916.50, con base temporal ficticia. Las capturas reales se tomaron durante la sesión; su exportación a archivos locales quedó pendiente por limitación de la herramienta. Revalidación del director pendiente.
 
 Integración: rama fix y develop publicados en `4e27c8f`; CI [49699408967](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699408967) exitosa para ese commit. Issue #25 en revisión; PR #17 sin fusionar.
+
+## 2026-12-15 — prueba local de UI Skills
+El usuario solicitó incorporar `ui-skills` en CobraTo para probarlo. El agente principal copió las seis guías y la licencia MIT del paquete npm `ui-skills` 0.2.4, añadió instrucciones de uso y las vinculó desde AGENTS.md. Sin cambios funcionales ni participación de otros agentes; la incorporación queda pendiente de commit y no implica aceptación del producto.
+
+## 2026-12-15 — propuesta de rediseño azul
+El usuario solicitó revisar CobraTo y proponer un diseño inspirado en Odoo con identidad propia y color `#0f2c5a`. El agente principal revisó el código de navegación, estilos y pantallas, y elaboró `docs/propuesta-diseno-azul.md` y una maqueta HTML estática con datos ficticios. Se consultaron las guías de diseño solicitadas y las guías locales de interfaz y accesibilidad. Se analizó el HTML con Python y `git diff --check` terminó sin errores; no se realizó revisión en navegador, auditoría de accesibilidad ni pruebas de aplicación. No hubo otros agentes ni cambios funcionales; propuesta pendiente de validación humana.
+
+## 2026-12-15 — implementación del rediseño azul
+El usuario aprobó la propuesta y solicitó aplicarla a todo CobraTo. El agente principal actualizó estilos compartidos, navegación y estados de foco, errores de diálogos, textos de actualización y organización de políticas. Se adaptaron dos simuladores de pruebas al nuevo arranque. Sin otros agentes, publicación ni aceptación final. La suite final terminó con 79 aprobadas, 1 omitida y 1 advertencia en 11,76 s; `node --check` y `git diff --check` pasaron. Fallos iniciales de dos simuladores se corrigieron. Navegador integrado no disponible; revisión visual, móvil y auditoría de accesibilidad pendientes. Los estados de filtros sin resultados propuestos aún no se implementaron.
+
+## 2026-12-15 — recarga del diseño azul
+El usuario informó que seguía viendo el diseño anterior. El agente observó el resumen verde en Brave, versionó las referencias a CSS y JS y recargó sin caché; el resumen apareció azul. HTTP confirmó la referencia versionada y CSS 200; `git diff --check` pasó. No se verificaron visualmente los demás módulos ni móvil. No se alteraron datos ni se atribuye aceptación humana.
