@@ -25,6 +25,9 @@ class Invoice(Base):
     issue_date: Mapped[date] = mapped_column(Date)
     due_date: Mapped[date] = mapped_column(Date)
     total_cents: Mapped[int] = mapped_column(Integer)
+    subtotal_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    tax_rate: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    tax_cents: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     client: Mapped[Client] = relationship(back_populates="invoices")
     payments: Mapped[list["Payment"]] = relationship(back_populates="invoice")
     __table_args__ = (CheckConstraint("total_cents > 0"),)
@@ -98,3 +101,24 @@ class Policy(Base):
     lift_days: Mapped[int] = mapped_column(Integer, default=29)
     preventive_days: Mapped[int] = mapped_column(Integer, default=7)
     overdue_threshold_cents: Mapped[int] = mapped_column(Integer, default=1000000)
+
+class Product(Base):
+    __tablename__ = "products"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(160))
+    reference: Mapped[str] = mapped_column(String(100), default="")
+    kind: Mapped[str] = mapped_column(String(20))
+    cost_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    price_cents: Mapped[int] = mapped_column(Integer)
+    description: Mapped[str] = mapped_column(Text, default="")
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+class InvoiceLine(Base):
+    __tablename__ = "invoice_lines"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    invoice_id: Mapped[int] = mapped_column(ForeignKey("invoices.id"))
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
+    description: Mapped[str] = mapped_column(Text)
+    quantity: Mapped[int] = mapped_column(Integer)
+    unit_price_cents: Mapped[int] = mapped_column(Integer)
+    amount_cents: Mapped[int] = mapped_column(Integer)

@@ -11,7 +11,7 @@ from sqlalchemy import select, text, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .database import Base, SessionLocal, engine, get_db
-from .models import Alert, Client, Invoice, Payment, Policy, Promise, Reminder, ReminderEvent, RestrictionEvent
+from .models import Alert, Client, Invoice, Payment, Policy, Promise, Reminder, ReminderEvent, RestrictionEvent, Product, InvoiceLine
 from . import services as s
 
 logger = logging.getLogger(__name__)
@@ -45,7 +45,7 @@ async def lifespan(_app):
     if inspector.has_table("clients"):
         if not set(Base.metadata.tables).issubset(set(inspector.get_table_names())):
             raise RuntimeError("Esquema incompleto; no se modifica automáticamente")
-        required = {"clients": {"manual_hold", "overdue_threshold_cents", "automatic_causes"}, "policy": {"overdue_threshold_cents"}, "alerts": {"description", "overdue_cents", "threshold_cents"}}
+        required = {"clients": {"manual_hold", "overdue_threshold_cents", "automatic_causes"}, "policy": {"overdue_threshold_cents"}, "alerts": {"description", "overdue_cents", "threshold_cents"}, "invoices": {"subtotal_cents", "tax_rate", "tax_cents"}}
         for table, columns in required.items():
             if not inspector.has_table(table) or not columns.issubset({col["name"] for col in inspector.get_columns(table)}):
                 raise RuntimeError("Esquema anterior: conserve su base y restaure únicamente una demo marcada con python -m app.seed --reset; no se migran bases externas automáticamente")
@@ -92,11 +92,43 @@ class ClientInput(BaseModel):
         if value not in (0, 15, 30, 45, 60): raise ValueError("Condición de pago inválida")
         return value
 
+class ProductInput(BaseModel):
+    name: str = Field(min_length=1, max_length=160)
+    reference: str = Field(default="", max_length=100)
+    kind: str
+    cost_cents: Optional[int] = Field(default=None, ge=0, le=100000000000, strict=True)
+    price_cents: int = Field(ge=0, le=100000000000, strict=True)
+    description: str = Field(default="", max_length=2000)
+    active: bool = True
+    @field_validator("kind")
+    @classmethod
+    def valid_kind(cls, v):
+        if v not in ("good", "service"): raise ValueError("Tipo inválido")
+        return v
+    @field_validator("name")
+    @classmethod
+    def valid_name(cls, v):
+        if not v.strip(): raise ValueError("Nombre obligatorio")
+        return v.strip()
+
+class LineInput(BaseModel):
+    product_id: int
+    description: str = Field(min_length=1, max_length=2000)
+    quantity: int = Field(gt=0, le=1000000, strict=True)
+    unit_price_cents: int = Field(ge=0, le=100000000000, strict=True)
+    @field_validator("description")
+    @classmethod
+    def description_not_blank(cls, value):
+        if not value.strip(): raise ValueError("Descripción obligatoria")
+        return value.strip()
+
 class InvoiceInput(BaseModel):
     client_id: int
     number: str = Field(min_length=1, max_length=80)
     issue_date: date
-    total_cents: int = Field(gt=0, le=100000000000)
+    total_cents: Optional[int] = Field(default=None, gt=0, le=100000000000)
+    lines: list[LineInput] = []
+    tax_rate: int = 0
     @field_validator("number")
     @classmethod
     def number_not_blank(cls, value):
@@ -203,24 +235,63 @@ def client_detail(client_id: int, db: Session = Depends(get_db)):
     db.commit()
     return result
 
+def product_dict(p):
+    return {key: getattr(p, key) for key in ("id", "name", "reference", "kind", "cost_cents", "price_cents", "description", "active")}
+
+@app.get("/api/products")
+def products(db: Session = Depends(get_db)):
+    return [product_dict(p) for p in db.scalars(select(Product).order_by(Product.name))]
+
+@app.post("/api/products", status_code=201)
+def create_product(data: ProductInput, db: Session = Depends(get_db)):
+    p = Product(**data.model_dump()); db.add(p); db.flush(); result = product_dict(p); save(db); return result
+
+@app.get("/api/products/{product_id}")
+def product_detail(product_id: int, db: Session = Depends(get_db)):
+    return product_dict(get_or_404(db, Product, product_id))
+
+@app.put("/api/products/{product_id}")
+def update_product(product_id: int, data: ProductInput, db: Session = Depends(get_db)):
+    p = get_or_404(db, Product, product_id)
+    for k, v in data.model_dump().items(): setattr(p, k, v)
+    save(db); return product_dict(p)
+
 @app.get("/api/invoices")
 def invoices(db: Session = Depends(get_db)):
     return [s.invoice_dict(i, date.today()) for i in db.scalars(select(Invoice).order_by(Invoice.id.desc()))]
 
 @app.get("/api/invoices/{invoice_id}")
 def invoice_detail(invoice_id: int, db: Session = Depends(get_db)):
-    return s.invoice_dict(get_or_404(db, Invoice, invoice_id), date.today())
+    inv = get_or_404(db, Invoice, invoice_id)
+    result = s.invoice_dict(inv, date.today())
+    result.update(subtotal_cents=inv.subtotal_cents, tax_rate=inv.tax_rate, tax_cents=inv.tax_cents, lines=[{k:getattr(line,k) for k in ("product_id", "description", "quantity", "unit_price_cents", "amount_cents")} for line in db.scalars(select(InvoiceLine).where(InvoiceLine.invoice_id == invoice_id))])
+    return result
 
 @app.post("/api/invoices", status_code=201)
 def create_invoice(data: InvoiceInput, db: Session = Depends(get_db)):
+    if engine.dialect.name == "sqlite": db.execute(text("BEGIN IMMEDIATE"))
     client = get_or_404(db, Client, data.client_id)
     if client.restricted: raise HTTPException(409, "Cliente con crédito restringido")
-    inv = Invoice(**data.model_dump(), due_date=data.issue_date + timedelta(days=client.payment_term))
+    if data.tax_rate not in (0, 7): raise HTTPException(422, "ITBMS inválido")
+    if data.lines:
+        for line in data.lines:
+            product = get_or_404(db, Product, line.product_id)
+            if not product.active: raise HTTPException(422, "Producto archivado")
+        subtotal = sum(line.quantity * line.unit_price_cents for line in data.lines)
+        tax = (subtotal * data.tax_rate + 50) // 100
+        total = subtotal + tax
+        if total <= 0 or total > 100000000000: raise HTTPException(422, "Total inválido")
+    else:
+        if data.total_cents is None or data.tax_rate: raise HTTPException(422, "Importe manual obligatorio")
+        subtotal, tax, total = None, 0, data.total_cents
+    inv = Invoice(client_id=data.client_id, number=data.number, issue_date=data.issue_date, total_cents=total, subtotal_cents=subtotal, tax_rate=data.tax_rate, tax_cents=tax, due_date=data.issue_date + timedelta(days=client.payment_term))
     db.add(inv)
     try: db.flush()
     except IntegrityError:
         db.rollback()
         raise HTTPException(409, "Número de factura duplicado")
+    for line in data.lines:
+        db.add(InvoiceLine(invoice_id=inv.id, product_id=line.product_id, description=line.description, quantity=line.quantity, unit_price_cents=line.unit_price_cents, amount_cents=line.quantity * line.unit_price_cents))
     s.evaluate(db, date.today())
     result = s.invoice_dict(inv, date.today())
     save(db)

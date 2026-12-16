@@ -6,7 +6,7 @@ from pathlib import Path
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from .database import Base
-from .models import Client, Invoice, Payment, Promise, Reminder
+from .models import Client, Invoice, Payment, Promise, Reminder, Product, InvoiceLine
 from .services import evaluate
 
 DEMO = Path(__file__).resolve().parent.parent / "demo.db"
@@ -48,7 +48,13 @@ def seed(reset=False):
             due = today + timedelta(days=due_offset)
             row = Invoice(client_id=client.id, number=number, issue_date=due-timedelta(days=client.payment_term), due_date=due, total_cents=amount)
             db.add(row); db.flush(); return row
+        products = [Product(name="Equipo ficticio", reference="DEMO-BIEN", kind="good", cost_cents=80000, price_cents=125000, description="Bien ficticio", active=True), Product(name="Servicio ficticio", reference="DEMO-SERV", kind="service", price_cents=75000, description="Servicio ficticio", active=True)]
+        db.add_all(products); db.flush()
         upcoming = invoice(clients[0], "DEMO-001", 5, 125000)
+        upcoming.subtotal_cents = 125000
+        upcoming.tax_rate = 0
+        upcoming.tax_cents = 0
+        db.add(InvoiceLine(invoice_id=upcoming.id, product_id=products[0].id, description="Equipo ficticio", quantity=1, unit_price_cents=125000, amount_cents=125000))
         overdue = invoice(clients[1], "DEMO-002", -45, 250000)
         old = invoice(clients[2], "DEMO-003", -75, 380000)
         paid = invoice(clients[3], "DEMO-004", -3, 90000)
