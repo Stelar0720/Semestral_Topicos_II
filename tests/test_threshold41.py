@@ -186,7 +186,7 @@ def test_ui_money_conversion_and_policy_hold_label():
     js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let code=fs.readFileSync('app/static/app.js','utf8');
-const ctx={console,Intl,Date,document:{querySelector:()=>({}),addEventListener(){}},window:{setTimeout(){}}};
+const ctx={console,Intl,Date,document:{querySelector:()=>({}),addEventListener(){}},window:{setTimeout(){},addEventListener(){}}};
 vm.createContext(ctx);
 code=code.replace("$('#menu').onclick=()=>document.body.classList.toggle('menu-open');load('dashboard');",'');
 code+=`\nif(thresholdCents('9999.99')!==999999||thresholdCents('10000.00')!==1000000)throw Error('centavos');

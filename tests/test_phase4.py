@@ -122,7 +122,7 @@ def test_promise_form_preselects_context_and_filters_invoices():
 const fs = require('fs'); const vm = require('vm'); const assert = require('assert');
 const controls = {client:{}, invoice:{innerHTML:''}}; let form = '';
 const dialog = {querySelector(s) {return s.includes('client_id') ? controls.client : controls.invoice;}};
-const context = {console, Intl, Date, document: {querySelector(s) {return s==='#modal' ? dialog : {};}, addEventListener() {}}, window:{setTimeout(){}}, fetch(){throw Error('unexpected request')}};
+const context = {console, Intl, Date, document: {querySelector(s) {return s==='#modal' ? dialog : {};}, addEventListener() {}}, window:{setTimeout(){},addEventListener(){}}, fetch(){throw Error('unexpected request')}};
 vm.createContext(context);
 let code = fs.readFileSync('app/static/app.js','utf8');
 code = code.replace("$('#menu').onclick=()=>document.body.classList.toggle('menu-open');load('dashboard');",'');
