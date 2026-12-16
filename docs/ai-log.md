@@ -126,3 +126,5 @@ El usuario informó que seguía viendo el diseño anterior. El agente observó e
 
 ## Fase 4.5 — cierre solicitado
 Jack confirmó pruebas personales y autorizó el cierre y publicación. El coordinador ejecutó pytest dirigido a tests: 79 aprobadas, 1 omitida y 1 advertencia en 13.40 s, salida 0; la ejecución genérica previa se detuvo con cuatro errores de permisos en carpetas temporales ajenas. pip check y node --check pasaron. Inicio limpio, endpoints, persistencia y demo Bosque/Horizonte se comprobaron con bases temporales aisladas. Reviewer revisó políticas e historial por patrones, sin certificar ausencia absoluta de datos sensibles; alcance y resultados adicionales figuran en PROJECT_STATUS. No se alteró la base de aceptación.
+
+Publicación: PR #17 fusionado en a142889; CI main 49712763044 exitosa; release v1.0.0 creada con ZIP 311024 bytes SHA-256 edba496036ebbab9ad66f4edf3c08120cea95074b8ec30f289a092fc12b1f501. Instalación limpia desde ZIP y suite 79 aprobadas, una omitida y una advertencia, 13.45 s, salida 0. Issues #20 y #21 cerrados con evidencia; no se cerraron los demás. Esta anotación es posterior al tag y no forma parte del ZIP etiquetado.

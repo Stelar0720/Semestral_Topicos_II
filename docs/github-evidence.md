@@ -67,3 +67,6 @@ Integración posterior: fix y develop publicados en `4e27c8f`; [Actions 49699408
 
 ## Consulta de estado posterior — 15 de diciembre de 2026
 PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) abierto en borrador hacia main; develop en `4b39633`. [Actions 49699562731](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699562731) y [49699552840](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49699552840) pasaron para ese commit. Issue [#25](https://github.com/Stelar0720/Semestral_Topicos_II/issues/25) abierto. El rediseño azul y sus archivos relacionados estaban sin commit y no incluidos en la CI consultada; consultar PROJECT_STATUS.md para su validación local y pendientes.
+
+## Publicación v1.0.0
+PR #17 fusionado en `a142889`; [Actions de main](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49712763044) exitoso; [release](https://github.com/Stelar0720/Semestral_Topicos_II/releases/tag/v1.0.0) publicada y ZIP adjunto. Project ya público en consulta autenticada; sin prueba anónima. #20 y #21 cerrados, 18 issues abiertos y 3 cerrados.

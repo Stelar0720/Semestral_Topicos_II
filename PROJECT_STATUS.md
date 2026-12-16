@@ -1,5 +1,13 @@
 # CobraTo — documento maestro de seguimiento
 
+## Estado posterior a publicación — v1.0.0
+
+El director confirmó pruebas personales y autorizó cierre, integración y publicación; esto no certifica cada casilla del formulario. PR [#17](https://github.com/Stelar0720/Semestral_Topicos_II/pull/17) fusionado en `main` mediante commit `a142889d39e495bd176425e52057e56ac55eab8b`; [Actions 49712763044](https://github.com/Stelar0720/Semestral_Topicos_II/actions/runs/49712763044) pasó para ese commit. [Release v1.0.0](https://github.com/Stelar0720/Semestral_Topicos_II/releases/tag/v1.0.0) y tag apuntan a ese commit. El [Project](https://github.com/users/Stelar0720/projects/5) ya era público al consultarse; comprobación anónima no realizada. Issues: 3 cerrados y 18 abiertos; #20 y #21 cerrados en esta fase, los restantes se conservan para revisión de evidencia y pendientes.
+
+ZIP `../CobraTo_v1.0.0_Final.zip`, 311024 bytes, SHA-256 `edba496036ebbab9ad66f4edf3c08120cea95074b8ec30f289a092fc12b1f501`, adjunto a la release; corresponde al commit etiquetado. Instalación desde ZIP en entorno limpio: pip check correcto, inicio HTTP 200 y dashboard cero, pytest 79 aprobadas, 1 omitida y 1 advertencia, 13.45 s, salida 0. Esta sección se agregó después del tag y no figura dentro del ZIP; el documento de ese paquete refleja el estado anterior a la publicación.
+
+Pendientes: capturas finales, verificación móvil, archivo gráfico original del profesor, revisión detallada de issues restantes, comprobación pública anónima del Project, presentación y entrega. El instructivo original no se reextrajo en esta intervención; matriz basada en auditoría previa. El barrido de secretos e historial fue limitado. No se declara cumplimiento académico total ni sustentación completada.
+
 ## Cierre técnico 4.5 — en curso
 
 Jack confirmó haber realizado pruebas y aceptación inicial, validado facturación y ajustes visuales, y autorizó integrar PR #17 y publicar v1.0.0. Ello no acredita cada casilla ni dispositivos específicos; formulario histórico conservado. El rediseño azul quedó consolidado localmente en `85a394c` y sus guías y registro en `92d4f64`. Integración y release aún no verificadas al escribir esta sección.
